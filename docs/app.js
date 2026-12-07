@@ -13,7 +13,7 @@ const emptyState = document.querySelector("#emptyState");
 const searchInput = document.querySelector("#searchInput");
 const toastNode = document.querySelector("#toast");
 let toastTimer;
-const API_BASE_URL = "https://port52.wisp.uno";
+const API_BASE_URL = "https://port52.freesrv.com";
 const API_POST_ID_OFFSET = 1_000_000_000;
 
 function addApiPost(apiPost) {
