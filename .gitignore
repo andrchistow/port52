@@ -3,7 +3,7 @@ backend/__pycache__/
 backend/*.pyc
 backend/posts.sqlite3
 
-# Оставляем локально, на гит не нужно
+
 *.png
 Форум платформы полная.md
 forum-vsuvt1.1/
