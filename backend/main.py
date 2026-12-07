@@ -90,12 +90,7 @@ def serialize_post(row: sqlite3.Row) -> dict:
 initialize_database()
 
 
-@app.get("/")
-def index() -> dict[str, str]:
-    return {"message": "Порт 52 API работает", "docs": "/docs"}
-
-
-@app.get("/health")
+@app.get("/api/health")
 def health_check() -> dict[str, str]:
     return {"status": "ok"}
 
