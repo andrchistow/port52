@@ -8,7 +8,6 @@ from typing import Literal
 import uvicorn
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 
@@ -21,10 +20,8 @@ app = FastAPI(
     title="Порт 52 API",
     description="Демо-API форума: получение и создание вопросов.",
     version="0.1.0",
-    docs_url="/api/docs",
 )
 
-# API роуты — они проверяются первыми
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -68,7 +65,6 @@ def serialize_post(row: sqlite3.Row) -> dict:
     created_at = datetime.fromisoformat(row["created_at"])
     display_date = created_at.astimezone().strftime("%d.%m.%Y, %H:%M")
 
-    # Формат совпадает с объектами постов, которые сейчас отображает app.js.
     return {
         "id": row["id"],
         "name": "Участник",
@@ -90,7 +86,12 @@ def serialize_post(row: sqlite3.Row) -> dict:
 initialize_database()
 
 
-@app.get("/api/health")
+@app.get("/")
+def index() -> dict[str, str]:
+    return {"message": "Порт 52 API работает", "docs": "/docs"}
+
+
+@app.get("/health")
 def health_check() -> dict[str, str]:
     return {"status": "ok"}
 
@@ -124,15 +125,5 @@ def create_post(post: PostCreate) -> dict:
 
 
 if __name__ == "__main__":
-    # Wispbyte может передать порт через PORT или SERVER_PORT.
     port = int(os.getenv("PORT", os.getenv("SERVER_PORT", "8001")))
     uvicorn.run(app, host="0.0.0.0", port=port)
-
-
-# Фронтенд отдаётся последним — API роуты выше имеют приоритет.
-FRONTEND_DIR = Path(__file__).resolve().parent / "frontend"
-if FRONTEND_DIR.is_dir():
-    print(f"[Порт 52] Фронтенд найден: {FRONTEND_DIR}")
-    app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")
-else:
-    print(f"[Порт 52] Папка фронтенда не найдена: {FRONTEND_DIR}")
