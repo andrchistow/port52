@@ -8,6 +8,7 @@ from typing import Literal
 import uvicorn
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 
@@ -20,8 +21,10 @@ app = FastAPI(
     title="Порт 52 API",
     description="Демо-API форума: получение и создание вопросов.",
     version="0.1.0",
+    docs_url="/api/docs",
 )
 
+# API роуты — они проверяются первыми
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -129,3 +132,9 @@ if __name__ == "__main__":
     # Wispbyte может передать порт через PORT или SERVER_PORT.
     port = int(os.getenv("PORT", os.getenv("SERVER_PORT", "8001")))
     uvicorn.run(app, host="0.0.0.0", port=port)
+
+
+# Фронтенд отдаётся последним — API роуты выше имеют приоритет.
+FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+if FRONTEND_DIR.is_dir():
+    app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")
