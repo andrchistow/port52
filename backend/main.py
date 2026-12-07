@@ -130,6 +130,9 @@ if __name__ == "__main__":
 
 
 # Фронтенд отдаётся последним — API роуты выше имеют приоритет.
-FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+FRONTEND_DIR = Path(__file__).resolve().parent / "frontend"
 if FRONTEND_DIR.is_dir():
+    print(f"[Порт 52] Фронтенд найден: {FRONTEND_DIR}")
     app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")
+else:
+    print(f"[Порт 52] Папка фронтенда не найдена: {FRONTEND_DIR}")
