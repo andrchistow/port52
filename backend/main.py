@@ -10,6 +10,12 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
+from auth.router import router as auth_router
+from config import ALLOWED_ORIGINS
+from db.migrate import init_db
+from learning.router import router as learning_router
+from learning.seed import ensure_demo_peers, ensure_demo_user, seed_if_needed, seed_lesson_content
+
 
 DATABASE_PATH = Path(
     os.getenv("DATABASE_PATH", str(Path(__file__).resolve().parent / "posts.sqlite3"))
@@ -18,16 +24,16 @@ ALLOWED_TAGS = Literal["Python", "Алгоритмы", "Основы", "Веб-�
 
 app = FastAPI(
     title="Порт 52 API",
-    description="Демо-API форума: получение и создание вопросов.",
-    version="0.1.0",
+    description="Демо-API форума и учебного раздела Learning.",
+    version="0.2.0",
 )
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=False,
-    allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type"],
+    allow_methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "Idempotency-Key", "X-CSRF-Token"],
 )
 
 
@@ -42,23 +48,6 @@ def get_connection() -> sqlite3.Connection:
     connection = sqlite3.connect(DATABASE_PATH)
     connection.row_factory = sqlite3.Row
     return connection
-
-
-def initialize_database() -> None:
-    with closing(get_connection()) as connection:
-        connection.execute(
-            """
-            CREATE TABLE IF NOT EXISTS posts (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                title TEXT NOT NULL,
-                body TEXT NOT NULL,
-                tag TEXT NOT NULL,
-                code TEXT,
-                created_at TEXT NOT NULL
-            )
-            """
-        )
-        connection.commit()
 
 
 def serialize_post(row: sqlite3.Row) -> dict:
@@ -83,7 +72,14 @@ def serialize_post(row: sqlite3.Row) -> dict:
     }
 
 
-initialize_database()
+init_db()
+seed_if_needed()
+seed_lesson_content()
+ensure_demo_user()
+ensure_demo_peers()
+
+app.include_router(auth_router)
+app.include_router(learning_router)
 
 
 @app.get("/")

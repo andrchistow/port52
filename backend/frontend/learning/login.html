@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сход на борт — КИТ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles-enhancements.css">
+  <link rel="stylesheet" href="css/learning.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark"><i></i><i></i><i></i></span><span class="brand-name">КИТ</span><span class="brand-divider"></span><span class="brand-caption">учебная<br>гавань</span></a>
+    <nav class="top-nav"><a href="../index.html">Обсуждения</a><a class="nav-active" href="index.html">КИТ</a><a href="catalog.html">Гавани</a><a href="stats.html">Журнал</a><a href="leaderboard.html">Рейтинг</a></nav>
+  </header>
+  <main class="learning-wrap auth-wrap">
+    <div class="auth-card">
+      <div class="eyebrow">КИТ · УЧЕБНАЯ ГАВАНЬ</div>
+      <h1>Добро пожаловать на борт.</h1>
+      <p class="muted">Вход по email и паролю. Прогресс сохраняется на сервере.</p>
+      <button class="button button-primary demo-button" id="demoLogin" type="button">▶ Подняться на борт (демо)</button>
+      <p class="demo-hint">Демо-матрос: <code>demo@port52.local</code> · <code>demo12345</code><br>Модуль 1 уже пройден, урок «Переменные» открыт.</p>
+      <div class="auth-divider"><span>или по email</span></div>
+      <div class="auth-tabs" role="tablist">
+        <button class="feed-tab active" id="loginTab" type="button">Вход</button>
+        <button class="feed-tab" id="registerTab" type="button">Регистрация</button>
+      </div>
+      <form id="authForm" novalidate>
+        <label class="field-label" id="nameField" hidden>Имя<input name="display_name" autocomplete="name" maxlength="80"></label>
+        <label class="field-label">Email<input name="email" type="email" autocomplete="email" required></label>
+        <label class="field-label">Пароль<input name="password" type="password" autocomplete="current-password" required minlength="10"></label>
+        <div id="authStatus" class="learning-status" hidden></div>
+        <button class="button button-primary auth-submit" type="submit" id="authSubmit">Войти</button>
+      </form>
+      <p class="muted auth-note">На хакатоне вход по email. GitHub OAuth — после.</p>
+    </div>
+  </main>
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

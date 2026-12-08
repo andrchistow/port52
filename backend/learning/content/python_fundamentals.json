@@ -1,0 +1,146 @@
+{
+  "track": {
+    "slug": "python",
+    "title": "Python",
+    "short_description": "Язык программирования Python",
+    "icon": "python",
+    "sort_order": 10
+  },
+  "skills": [
+    {"key": "python.basics.program", "title": "Программа и интерпретатор", "difficulty": 1},
+    {"key": "python.basics.print", "title": "Вывод: print", "difficulty": 1},
+    {"key": "python.basics.input", "title": "Ввод: input", "difficulty": 2},
+    {"key": "python.variables.assignment", "title": "Переменные", "difficulty": 1},
+    {"key": "python.types.numbers", "title": "Числа", "difficulty": 2},
+    {"key": "python.types.strings", "title": "Строки", "difficulty": 2},
+    {"key": "python.conditions.if", "title": "Условия", "difficulty": 2},
+    {"key": "python.loops.for", "title": "Циклы", "difficulty": 3},
+    {"key": "python.functions.definition", "title": "Функции", "difficulty": 3},
+    {"key": "python.collections.dict", "title": "Словари", "difficulty": 4}
+  ],
+  "course": {
+    "slug": "python-fundamentals",
+    "title": "Python Fundamentals — от нуля до основ программирования",
+    "short_description": "От первой программы до коллекций и проекта.",
+    "description": "Шесть модулей, которые доводят до уверенных основ Python: ввод и вывод, переменные и типы, условия, циклы, функции, коллекции. В конце — консольный трекер расходов.",
+    "level": "beginner",
+    "prerequisites": ["Уметь пользоваться браузером", "Уметь набирать текст"],
+    "outcomes": [
+      "Писать и запускать небольшие программы на Python",
+      "Различать типы данных и преобразовывать их",
+      "Ветвить логику и повторять действия",
+      "Выделять код в функции",
+      "Использовать списки, кортежи, множества и словари",
+      "Собрать консольный проект"
+    ],
+    "estimated_minutes": 480,
+    "version_no": 1,
+    "changelog": "Первая версия"
+  },
+  "modules": [
+    {
+      "stable_key": "mod_01",
+      "title": "Знакомство с Python",
+      "summary": "Программа, интерпретатор, первый вывод и ввод.",
+      "objectives": ["Объяснить, что делает интерпретатор", "Запустить первую программу", "Вывести и запросить данные"],
+      "sort_order": 100,
+      "estimated_minutes": 45,
+      "lessons": [
+        {"stable_key": "lsn_what_is_python", "title": "Что такое Python", "objective": "Понять, что программа — это последовательность инструкций.", "summary": "Коротко о том, зачем нужен язык и как код превращается в действия.", "kind": "lesson", "estimated_minutes": 8, "xp_reward": 10, "sort_order": 101, "skills": ["python.basics.program"]},
+        {"stable_key": "lsn_first_program", "title": "Первая программа", "objective": "Написать и запустить первую программу с print.", "summary": "Кавычки, скобки и первая строка вывода.", "kind": "lesson", "estimated_minutes": 8, "xp_reward": 10, "sort_order": 102, "skills": ["python.basics.print"]},
+        {"stable_key": "lsn_print", "title": "print()", "objective": "Выводить несколько значений и управлять разделителем.", "summary": "Аргументы, sep и end.", "kind": "lesson", "estimated_minutes": 10, "xp_reward": 10, "sort_order": 103, "skills": ["python.basics.print"]},
+        {"stable_key": "lsn_input", "title": "input()", "objective": "Получать данные от пользователя и понимать, что это строка.", "summary": "Подсказка, ввод и тип результата.", "kind": "lesson", "estimated_minutes": 10, "xp_reward": 10, "sort_order": 104, "skills": ["python.basics.input", "python.types.strings"]},
+        {"stable_key": "chk_01", "title": "Чекпоинт модуля 1", "objective": "Проверить ввод, вывод и запуск программ.", "summary": "6 заданий по материалу модуля.", "kind": "checkpoint", "estimated_minutes": 20, "xp_reward": 40, "sort_order": 105, "skills": ["python.basics.program", "python.basics.print", "python.basics.input"]}
+      ]
+    },
+    {
+      "stable_key": "mod_02",
+      "title": "Переменные и типы данных",
+      "summary": "Имена, значения и первые различия между типами.",
+      "objectives": ["Создавать переменные", "Различать числа и строки", "Преобразовывать типы"],
+      "sort_order": 200,
+      "estimated_minutes": 70,
+      "lessons": [
+        {"stable_key": "lsn_variables", "title": "Переменные", "objective": "Создавать переменные, понимать присваивание и выводить значения.", "summary": "Имя, значение и порядок выполнения — без магии.", "kind": "lesson", "estimated_minutes": 8, "xp_reward": 10, "sort_order": 201, "skills": ["python.variables.assignment", "python.types.strings"]},
+        {"stable_key": "lsn_numbers", "title": "Числа", "objective": "Работать с int и float, понимать арифметику.", "summary": "Сложение, деление, //, %, **.", "kind": "lesson", "estimated_minutes": 12, "xp_reward": 10, "sort_order": 202, "skills": ["python.types.numbers", "python.variables.assignment"]},
+        {"stable_key": "lsn_strings", "title": "Строки", "objective": "Создавать и соединять строки.", "summary": "Кавычки, +, len и str().", "kind": "lesson", "estimated_minutes": 12, "xp_reward": 10, "sort_order": 203, "skills": ["python.types.strings"]},
+        {"stable_key": "lsn_booleans", "title": "Булевы значения", "objective": "Понимать True/False и результаты сравнений.", "summary": "Правда, ложь и bool().", "kind": "lesson", "estimated_minutes": 10, "xp_reward": 10, "sort_order": 204, "skills": ["python.types.numbers", "python.conditions.if"]},
+        {"stable_key": "lsn_conversion", "title": "Преобразование типов", "objective": "Не путать строки и числа, использовать int/float/str.", "summary": "Почему input() возвращает строку.", "kind": "lesson", "estimated_minutes": 12, "xp_reward": 10, "sort_order": 205, "skills": ["python.types.numbers", "python.types.strings"]},
+        {"stable_key": "chk_02", "title": "Чекпоинт модуля 2", "objective": "Проверить переменные и типы данных.", "summary": "7 заданий, включая код.", "kind": "checkpoint", "estimated_minutes": 25, "xp_reward": 40, "sort_order": 206, "skills": ["python.variables.assignment", "python.types.numbers", "python.types.strings"]}
+      ]
+    },
+    {
+      "stable_key": "mod_03",
+      "title": "Условия",
+      "summary": "Сравнения, логика и ветвление.",
+      "objectives": ["Сравнивать значения", "Комбинировать условия", "Писать if/elif/else"],
+      "sort_order": 300,
+      "estimated_minutes": 70,
+      "lessons": [
+        {"stable_key": "lsn_comparison", "title": "Операторы сравнения", "objective": "Сравнивать значения и получать bool.", "summary": "==, !=, >, <, >=, <=.", "kind": "lesson", "estimated_minutes": 10, "xp_reward": 10, "sort_order": 301, "skills": ["python.conditions.if"]},
+        {"stable_key": "lsn_logical", "title": "Логические операторы", "objective": "Комбинировать условия через and/or/not.", "summary": "Приоритет и короткое замыкание.", "kind": "lesson", "estimated_minutes": 12, "xp_reward": 10, "sort_order": 302, "skills": ["python.conditions.if"]},
+        {"stable_key": "lsn_if", "title": "if", "objective": "Выполнять код по условию.", "summary": "Двоеточие и отступ.", "kind": "lesson", "estimated_minutes": 12, "xp_reward": 10, "sort_order": 303, "skills": ["python.conditions.if"]},
+        {"stable_key": "lsn_elif", "title": "elif", "objective": "Проверять несколько вариантов.", "summary": "Порядок ветвей.", "kind": "lesson", "estimated_minutes": 12, "xp_reward": 10, "sort_order": 304, "skills": ["python.conditions.if"]},
+        {"stable_key": "lsn_else", "title": "else", "objective": "Обрабатывать остальные случаи.", "summary": "Цепочка if/elif/else.", "kind": "lesson", "estimated_minutes": 10, "xp_reward": 10, "sort_order": 305, "skills": ["python.conditions.if"]},
+        {"stable_key": "chk_03", "title": "Чекпоинт модуля 3", "objective": "Проверить ветвление.", "summary": "7 заданий по условиям.", "kind": "checkpoint", "estimated_minutes": 25, "xp_reward": 40, "sort_order": 306, "skills": ["python.conditions.if"]}
+      ]
+    },
+    {
+      "stable_key": "mod_04",
+      "title": "Циклы",
+      "summary": "Повторение действий и управление циклом.",
+      "objectives": ["Писать while и for", "Использовать range", "Применять break и continue"],
+      "sort_order": 400,
+      "estimated_minutes": 80,
+      "lessons": [
+        {"stable_key": "lsn_while", "title": "while", "objective": "Повторять, пока условие истинно.", "summary": "Счётчик и риск бесконечного цикла.", "kind": "lesson", "estimated_minutes": 14, "xp_reward": 10, "sort_order": 401, "skills": ["python.loops.for"]},
+        {"stable_key": "lsn_for", "title": "for", "objective": "Проходить по последовательности.", "summary": "for x in ...", "kind": "lesson", "estimated_minutes": 12, "xp_reward": 10, "sort_order": 402, "skills": ["python.loops.for"]},
+        {"stable_key": "lsn_range", "title": "range()", "objective": "Генерировать числа и понимать границы.", "summary": "start, stop, step.", "kind": "lesson", "estimated_minutes": 14, "xp_reward": 10, "sort_order": 403, "skills": ["python.loops.for"]},
+        {"stable_key": "lsn_break", "title": "break", "objective": "Прерывать цикл.", "summary": "Ранний выход и поиск.", "kind": "lesson", "estimated_minutes": 12, "xp_reward": 10, "sort_order": 404, "skills": ["python.loops.for"]},
+        {"stable_key": "lsn_continue", "title": "continue", "objective": "Пропускать итерацию.", "summary": "Фильтрация внутри цикла.", "kind": "lesson", "estimated_minutes": 12, "xp_reward": 10, "sort_order": 405, "skills": ["python.loops.for"]},
+        {"stable_key": "chk_04", "title": "Чекпоинт модуля 4", "objective": "Проверить циклы.", "summary": "8 заданий, включая while и for.", "kind": "checkpoint", "estimated_minutes": 30, "xp_reward": 40, "sort_order": 406, "skills": ["python.loops.for"]}
+      ]
+    },
+    {
+      "stable_key": "mod_05",
+      "title": "Функции",
+      "summary": "Логика, аргументы и возврат значений.",
+      "objectives": ["Объявлять функции", "Передавать аргументы", "Возвращать результат"],
+      "sort_order": 500,
+      "estimated_minutes": 60,
+      "lessons": [
+        {"stable_key": "lsn_def", "title": "Создание функций", "objective": "Объявлять и вызывать функцию.", "summary": "def, имя, тело, вызов.", "kind": "lesson", "estimated_minutes": 12, "xp_reward": 10, "sort_order": 501, "skills": ["python.functions.definition"]},
+        {"stable_key": "lsn_args", "title": "Аргументы", "objective": "Передавать данные в функцию.", "summary": "Позиционные и по умолчанию.", "kind": "lesson", "estimated_minutes": 14, "xp_reward": 10, "sort_order": 502, "skills": ["python.functions.definition"]},
+        {"stable_key": "lsn_return", "title": "Возвращаемые значения", "objective": "Отличать print от return.", "summary": "Результат в переменной.", "kind": "lesson", "estimated_minutes": 14, "xp_reward": 10, "sort_order": 503, "skills": ["python.functions.definition"]},
+        {"stable_key": "lsn_scope", "title": "Область видимости", "objective": "Понимать локальные и глобальные имена.", "summary": "Почему лучше возвращать.", "kind": "lesson", "estimated_minutes": 14, "xp_reward": 10, "sort_order": 504, "skills": ["python.functions.definition"]},
+        {"stable_key": "chk_05", "title": "Чекпоинт модуля 5", "objective": "Проверить функции.", "summary": "7 заданий по функциям.", "kind": "checkpoint", "estimated_minutes": 25, "xp_reward": 40, "sort_order": 505, "skills": ["python.functions.definition"]}
+      ]
+    },
+    {
+      "stable_key": "mod_06",
+      "title": "Коллекции",
+      "summary": "Списки, кортежи, множества и словари.",
+      "objectives": ["Выбирать структуру", "Хранить наборы данных", "Работать со словарём"],
+      "sort_order": 600,
+      "estimated_minutes": 80,
+      "lessons": [
+        {"stable_key": "lsn_lists", "title": "Списки", "objective": "Хранить упорядоченный изменяемый набор.", "summary": "Индексы, append, len.", "kind": "lesson", "estimated_minutes": 16, "xp_reward": 10, "sort_order": 601, "skills": ["python.collections.dict"]},
+        {"stable_key": "lsn_tuples", "title": "Кортежи", "objective": "Хранить неизменяемый набор.", "summary": "Кортеж и распаковка.", "kind": "lesson", "estimated_minutes": 12, "xp_reward": 10, "sort_order": 602, "skills": ["python.collections.dict"]},
+        {"stable_key": "lsn_sets", "title": "Множества", "objective": "Хранить уникальные значения.", "summary": "set и принадлежность.", "kind": "lesson", "estimated_minutes": 12, "xp_reward": 10, "sort_order": 603, "skills": ["python.collections.dict"]},
+        {"stable_key": "lsn_dicts", "title": "Словари", "objective": "Хранить пары ключ-значение.", "summary": "Доступ, get, перебор.", "kind": "lesson", "estimated_minutes": 16, "xp_reward": 10, "sort_order": 604, "skills": ["python.collections.dict"]},
+        {"stable_key": "chk_06", "title": "Чекпоинт модуля 6", "objective": "Проверить коллекции.", "summary": "8 заданий по коллекциям.", "kind": "checkpoint", "estimated_minutes": 30, "xp_reward": 40, "sort_order": 605, "skills": ["python.collections.dict"]}
+      ]
+    },
+    {
+      "stable_key": "mod_project",
+      "title": "Итоговый проект",
+      "summary": "Собрать консольный трекер расходов.",
+      "objectives": ["Применить изученное", "Собрать программу", "Пройти проверку"],
+      "sort_order": 700,
+      "estimated_minutes": 75,
+      "lessons": [
+        {"stable_key": "prj_expenses", "title": "Трекер расходов", "objective": "Собрать консольную программу с вводом, условиями, циклом и словарём.", "summary": "Итоговый проект курса.", "kind": "project", "estimated_minutes": 75, "xp_reward": 100, "sort_order": 701, "skills": ["python.collections.dict", "python.functions.definition", "python.loops.for"]}
+      ]
+    }
+  ]
+}
