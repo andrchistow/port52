@@ -31,32 +31,52 @@ export function clearSession() {
   sessionStorage.removeItem(USER_KEY);
 }
 
-export async function request(base, path, { method = "GET", body, signal } = {}) {
+function loginRedirect() {
+  const returnTo = encodeURIComponent(window.location.pathname + window.location.search);
+  const loginPage = window.location.pathname.includes("/learning/")
+    ? "login.html"
+    : "/learning/login.html";
+  window.location.href = `${loginPage}?return_to=${returnTo}`;
+}
+
+export async function request(base, path, { method = "GET", body, signal, retries = 2 } = {}) {
   const headers = { Accept: "application/json" };
   if (body !== undefined) headers["Content-Type"] = "application/json";
   const token = getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  let response;
-  try {
-    response = await fetch(`${base}${path}`, {
-      method,
-      headers,
-      credentials: "omit",
-      body: body === undefined ? undefined : JSON.stringify(body),
-      signal,
-    });
-  } catch (error) {
-    throw new ApiError(0, { code: "NETWORK", message: "Нет связи с сервером. Проверь интернет." });
-  }
+  let lastError;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const response = await fetch(`${base}${path}`, {
+        method,
+        headers,
+        credentials: "omit",
+        body: body === undefined ? undefined : JSON.stringify(body),
+        signal,
+      });
 
-  if (response.status === 204) return null;
-  const data = await response.json().catch(() => null);
-  if (!response.ok) {
-    if (response.status === 401 && token) clearSession();
-    throw new ApiError(response.status, data?.detail || data);
+      if (response.status === 204) return null;
+      const data = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        if (response.status === 401 && token) {
+          clearSession();
+          loginRedirect();
+          throw new ApiError(401, { code: "SESSION_EXPIRED", message: "Сессия истекла. Войдите снова." });
+        }
+        throw new ApiError(response.status, data?.detail || data);
+      }
+      return data;
+    } catch (error) {
+      lastError = error;
+      if (error instanceof ApiError) throw error;
+      if (attempt < retries) {
+        await new Promise(resolve => setTimeout(resolve, 500 * Math.pow(2, attempt)));
+      }
+    }
   }
-  return data;
+  throw lastError || new ApiError(0, { code: "NETWORK", message: "Нет связи с сервером. Проверь интернет." });
 }
 
 export function apiLearning(path, options) {

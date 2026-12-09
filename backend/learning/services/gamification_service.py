@@ -222,20 +222,31 @@ def xp_history(connection: sqlite3.Connection, user_id: int, limit: int = 30) ->
 
 
 def leaderboard(connection: sqlite3.Connection, user_id: int, period: str = "week", limit: int = 20) -> dict:
-    period_clause = ""
-    if period != "all":
-        period_clause = "AND x.created_at >= strftime('%Y-%m-%dT%H:%M:%SZ','now','-7 days')"
-    rows = connection.execute(
-        f"""
-        SELECT u.id, u.display_name, u.email,
-               SUM(x.xp) AS xp, COUNT(x.id) AS events
-        FROM user_xp_events x
-        JOIN users u ON u.id = x.user_id
-        WHERE u.status = 'active' {period_clause}
-        GROUP BY u.id
-        ORDER BY xp DESC, u.id ASC
-        """
-    ).fetchall()
+    if period == "all":
+        rows = connection.execute(
+            """
+            SELECT u.id, u.display_name, u.email,
+                   SUM(x.xp) AS xp, COUNT(x.id) AS events
+            FROM user_xp_events x
+            JOIN users u ON u.id = x.user_id
+            WHERE u.status = 'active'
+            GROUP BY u.id
+            ORDER BY xp DESC, u.id ASC
+            """
+        ).fetchall()
+    else:
+        rows = connection.execute(
+            """
+            SELECT u.id, u.display_name, u.email,
+                   SUM(x.xp) AS xp, COUNT(x.id) AS events
+            FROM user_xp_events x
+            JOIN users u ON u.id = x.user_id
+            WHERE u.status = 'active'
+              AND x.created_at >= strftime('%Y-%m-%dT%H:%M:%SZ','now','-7 days')
+            GROUP BY u.id
+            ORDER BY xp DESC, u.id ASC
+            """
+        ).fetchall()
 
     def item(row, rank):
         badge = {1: "gold", 2: "silver", 3: "bronze"}.get(rank)

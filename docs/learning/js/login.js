@@ -7,9 +7,11 @@ const submit = document.querySelector("#authSubmit");
 const nameField = document.querySelector("#nameField");
 const loginTab = document.querySelector("#loginTab");
 const registerTab = document.querySelector("#registerTab");
-const returnTo =
-  new URLSearchParams(location.search).get("return_to") ||
-  "course.html?slug=python-fundamentals";
+const returnToRaw = new URLSearchParams(location.search).get("return_to") || "course.html?slug=python-fundamentals";
+// Защита от open redirect: разрешаем только относительные URL и внутренние страницы
+const returnTo = returnToRaw.startsWith("http")
+  ? "course.html?slug=python-fundamentals"
+  : returnToRaw;
 const demoButton = document.querySelector("#demoLogin");
 
 let mode = "login";
