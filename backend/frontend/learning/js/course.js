@@ -265,6 +265,10 @@ async function load() {
     ]);
     renderCourse(course, map);
   } catch (error) {
+    if (!getToken()) {
+      location.href = `login.html?return_to=${encodeURIComponent(`course.html?slug=${slug}`)}`;
+      return;
+    }
     mount(
       root,
       el("div", { class: "learning-card" }, el("h1", {}, "Курс не найден"), el("p", { class: "muted" }, error.message), el("a", { class: "button button-primary", href: "catalog.html" }, "В каталог")),

@@ -740,6 +740,10 @@ async function load() {
       runPython("", [], 20000);
     }
   } catch (error) {
+    if (!getToken()) {
+      location.href = `login.html?return_to=${encodeURIComponent(`lesson.html?key=${key}`)}`;
+      return;
+    }
     mount(
       root,
       el(
