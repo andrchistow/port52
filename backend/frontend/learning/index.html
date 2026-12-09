@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>КИТ — учебная гавань</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles-enhancements.css">
+  <link rel="stylesheet" href="css/learning.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark"><i></i><i></i><i></i></span><span class="brand-name">КИТ</span><span class="brand-divider"></span><span class="brand-caption">учебная<br>гавань</span></a>
+    <nav class="top-nav"><a href="../index.html">Обсуждения</a><a class="nav-active" href="index.html">КИТ</a><a href="catalog.html">Гавани</a><a href="stats.html">Журнал</a><a href="leaderboard.html">Рейтинг</a></nav>
+    <div class="top-actions" id="authNav"></div>
+  </header>
+  <main class="learning-wrap">
+    <section class="learning-hero">
+      <div>
+        <div class="eyebrow">КИТ · УЧЕБНАЯ ГАВАНЬ</div>
+        <h1>Держи курс.<br><em>Пиши настоящий код.</em></h1>
+        <p class="learning-lead">Короткие уроки, интерактивные упражнения, объяснение ошибок и повторение слабых тем. Начни с Python — дальше будет больше.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="login.html">Пробный рейс <span>▶</span></a>
+          <a class="text-link" href="catalog.html">Выбрать курс <span>→</span></a>
+        </div>
+        <p class="hero-demo-note">Пробный рейс без регистрации: модуль 1 уже пройден, урок «Переменные» открыт.</p>
+      </div>
+      <div class="learning-hero-card">
+        <svg class="hero-whale" viewBox="0 0 420 180" aria-hidden="true">
+          <path d="M22 112 C78 52 172 42 244 84 C284 58 340 56 398 78 C360 102 330 116 292 122 C226 150 116 144 62 114 Z" fill="#0b3b4a"/>
+          <path d="M240 85 C258 67 282 56 308 60 C294 78 278 92 258 100 Z" fill="#127c74"/>
+          <circle cx="92" cy="94" r="4" fill="#f1eee5"/>
+          <path d="M150 132 C178 148 214 150 244 136" fill="none" stroke="#0b3b4a" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <div class="hero-mini-code">
+          <div class="hero-mini-code-top"><span class="mono">first_steps.py</span><span class="mono">PY 3</span></div>
+          <pre>def learn(topic):
+    practice(topic)
+    return skill</pre>
+        </div>
+        <div class="eyebrow">ВАХТА ДНЯ</div>
+        <h2>Курс на день</h2>
+        <div class="goal-row"><strong id="goalMinutes">0</strong><span>/ 10 мин</span></div>
+        <div class="progress" id="goalProgress"><span style="width:0%"></span></div>
+        <p class="muted" id="goalHint">Первый урок — 8 минут. Начни с него.</p>
+      </div>
+    </section>
+
+    <section class="learning-section">
+      <div class="section-heading">
+        <div><div class="eyebrow">ДЕРЖАТЬ КУРС</div><h2>Твой фарватер</h2></div>
+        <a class="text-link" href="catalog.html">Все курсы <span>→</span></a>
+      </div>
+      <div id="continueBlock" class="learning-card"></div>
+      <div id="homeStatus" class="learning-status" hidden></div>
+    </section>
+
+    <section class="learning-section">
+      <div class="section-heading">
+        <div><div class="eyebrow">ГАВАНИ</div><h2>Курсы</h2></div>
+      </div>
+      <div id="courseGrid" class="course-grid"></div>
+    </section>
+
+    <section class="learning-section learning-two-col">
+      <div class="learning-card" id="reviewsPanel">
+        <div class="eyebrow">СВЕРКА КУРСА</div>
+        <h3>Где мелко</h3>
+        <p class="muted">Загрузка…</p>
+      </div>
+      <div class="learning-card" id="skillsPanel">
+        <div class="eyebrow">НАВЫКИ</div>
+        <h3>Освоение</h3>
+        <p class="muted">Загрузка…</p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer learning-footer"><span>КИТ · учебная гавань</span><a href="../index.html">На форум ↑</a></footer>
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>
