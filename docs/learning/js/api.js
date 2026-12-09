@@ -1,4 +1,4 @@
-import { API_ORIGIN, TOKEN_KEY, USER_KEY } from "./config.js";
+import { API_ORIGIN, API_BASE, AUTH_BASE, TOKEN_KEY, USER_KEY } from "./config.js";
 
 export class ApiError extends Error {
   constructor(status, detail) {
