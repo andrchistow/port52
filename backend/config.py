@@ -11,7 +11,7 @@ DEV_AUTH = os.getenv("P52_DEV_AUTH", "0") == "1"
 
 _allowed = os.getenv(
     "P52_ALLOWED_ORIGINS",
-    "http://localhost:8000,http://127.0.0.1:8000,http://localhost:8001,http://localhost:8010,http://127.0.0.1:8010",
+    "http://localhost:8000,http://127.0.0.1:8000,http://localhost:8001,http://localhost:8010,http://127.0.0.1:8010,https://andrchistow.github.io,https://port52.freesrv.com",
 )
 ALLOWED_ORIGINS = [origin.strip() for origin in _allowed.split(",") if origin.strip()]
 
