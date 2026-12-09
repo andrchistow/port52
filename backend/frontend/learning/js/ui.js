@@ -157,3 +157,21 @@ export function renderAuthNav(container) {
     })
     .catch(() => rank.remove());
 }
+
+const menuToggle = document.querySelector("#menuToggle");
+const topNav = document.querySelector(".top-nav");
+if (menuToggle && topNav) {
+  const setOpen = (open) => {
+    topNav.classList.toggle("is-open", open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.textContent = open ? "×" : "☰";
+  };
+  menuToggle.addEventListener("click", () => setOpen(!topNav.classList.contains("is-open")));
+  topNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setOpen(false);
+  });
+  document.addEventListener("click", (event) => {
+    if (!topNav.contains(event.target) && !menuToggle.contains(event.target)) setOpen(false);
+  });
+}
