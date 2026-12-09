@@ -37,10 +37,7 @@ def course_card(connection, row, enrollment=None, progress=None) -> dict:
         "short_description": row["short_description"],
         "track": {"slug": row["track_slug"], "title": row["track_title"]},
         "level": row["level"],
-        "estimated_minutes": sum(
-            lesson["estimated_minutes"]
-            for lesson in content_repo.get_lessons(connection, row["current_version_id"])
-        ),
+        "estimated_minutes": row["module_minutes"],
         "modules_count": row["modules_count"],
         "lessons_count": row["lessons_count"],
         "checkpoints_count": row["checkpoints_count"],

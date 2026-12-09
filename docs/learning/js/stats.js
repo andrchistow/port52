@@ -21,6 +21,25 @@ function masteryLabel(state) {
   }[state] || state;
 }
 
+function shortSkill(title) {
+  const map = {
+    "Программа и интерпретатор": "Программа",
+    "Вывод: print": "Вывод",
+    "Ввод: input": "Ввод",
+    "Преобразование типов": "Типы",
+  };
+  return map[title] || title.split(" ").slice(0, 2).join(" ");
+}
+
+function plural(n, one, few, many) {
+  const value = Math.abs(n) % 100;
+  const last = value % 10;
+  if (value > 10 && value < 20) return many;
+  if (last === 1) return one;
+  if (last >= 2 && last <= 4) return few;
+  return many;
+}
+
 function radar(skills) {
   const items = skills.slice(0, 6);
   const size = 360;
@@ -76,7 +95,7 @@ function radar(skills) {
       class: "radar-label",
       "text-anchor": x < center - 10 ? "end" : x > center + 10 ? "start" : "middle",
     });
-    label.textContent = skill.title;
+    label.textContent = shortSkill(skill.title);
     chart.append(label);
   });
 
@@ -168,7 +187,7 @@ async function load() {
         el("div", {}, el("div", { class: "eyebrow" }, "РАНГ"), el("div", { class: "stats-level" }, String(data.level)), el("p", { class: "muted" }, `${data.rank || "юнга"} · до следующего: ${data.next_level_at ?? "—"} миль`)),
         el("div", {}, el("div", { class: "eyebrow" }, "МИЛИ"), el("div", { class: "stats-xp" }, `${data.xp} миль`), progressBar(data.next_level_at ? data.xp / data.next_level_at : 1)),
         el("div", {}, el("div", { class: "eyebrow" }, "ВАХТЫ"), el("div", { class: "stats-xp" }, String(data.completed_lessons)), el("p", { class: "muted" }, "завершено")),
-        el("div", {}, el("div", { class: "eyebrow" }, "СВЕРКА"), el("div", { class: "stats-xp" }, String(data.due_reviews)), el("p", { class: "muted" }, "тем ждут")),
+        el("div", {}, el("div", { class: "eyebrow" }, "СВЕРКА"), el("div", { class: "stats-xp" }, String(data.due_reviews)), el("p", { class: "muted" }, `${plural(data.due_reviews, "тема ждёт", "темы ждут", "тем ждут")}`)),
       ),
       el(
         "section",

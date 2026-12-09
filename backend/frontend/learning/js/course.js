@@ -184,7 +184,7 @@ function renderCourse(course, map) {
       el(
         "div",
         { class: "course-cover" },
-        el("div", { class: "course-cover-top" }, el("span", { class: "mono" }, "КИТ / PYTHON"), el("span", { class: "mono" }, "6 ПЕРЕХОДОВ")),
+        el("div", { class: "course-cover-top" }, el("span", { class: "mono" }, "КИТ / PYTHON"), el("span", { class: "mono" }, `${course.modules.length} ЭТАПОВ`)),
         el(
           "pre",
           { class: "course-cover-code" },

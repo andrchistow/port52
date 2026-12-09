@@ -7,7 +7,11 @@ from config import DATABASE_PATH
 
 
 def connect(path: Path | str | None = None) -> sqlite3.Connection:
-    connection = sqlite3.connect(str(path or DATABASE_PATH), timeout=5.0)
+    connection = sqlite3.connect(
+        str(path or DATABASE_PATH),
+        timeout=5.0,
+        check_same_thread=False,
+    )
     connection.row_factory = sqlite3.Row
     connection.execute("PRAGMA foreign_keys = ON")
     connection.execute("PRAGMA journal_mode = WAL")

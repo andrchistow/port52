@@ -45,7 +45,7 @@ function download(certificate) {
   ctx.fillText(`${certificate.completed} из ${certificate.total} шагов`, 84, 540);
   ctx.fillStyle = "#64716b";
   ctx.font = "400 22px Manrope, sans-serif";
-  ctx.fillText(`Навыков в курсе: ${certificate.skills}. Дата: ${certificate.date}`, 84, 590);
+  ctx.fillText(`Навыков: ${certificate.skills}. Дата: ${certificate.date}`, 84, 590);
   ctx.fillStyle = "#e77c4d";
   ctx.beginPath();
   ctx.arc(1000, 660, 70, 0, Math.PI * 2);
@@ -97,7 +97,7 @@ async function load() {
         el("h1", {}, certificate.name),
         el("p", { class: "certificate-sub" }, "успешно прошёл рейс"),
         el("h2", {}, certificate.course),
-        el("div", { class: "certificate-meta" }, el("span", {}, `${certificate.completed} из ${certificate.total} шагов`), el("span", {}, `${percent}%`), el("span", {}, `${certificate.skills} навыков`)),
+        el("div", { class: "certificate-meta" }, el("span", {}, `${certificate.completed} из ${certificate.total} шагов`), el("span", {}, `${percent}%`), el("span", {}, `${certificate.skills} ${certificate.skills % 10 === 1 && certificate.skills % 100 !== 11 ? "навык" : certificate.skills % 10 >= 2 && certificate.skills % 10 <= 4 && (certificate.skills % 100 < 10 || certificate.skills % 100 >= 20) ? "навыка" : "навыков"}`)),
         el("div", { class: "certificate-line" }),
         el("div", { class: "certificate-bottom" }, el("span", {}, certificate.date), el("span", { class: "certificate-buoy" }, "КИТ")),
         certificate.preview

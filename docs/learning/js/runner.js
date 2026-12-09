@@ -14,8 +14,8 @@ function createWorker() {
         }
         let stdout = "";
         let stderr = "";
-        pyodide.setStdout({batched: (text) => { stdout += text; }});
-        pyodide.setStderr({batched: (text) => { stderr += text; }});
+        pyodide.setStdout({batched: (text) => { stdout += text + "\\n"; }});
+        pyodide.setStderr({batched: (text) => { stderr += text + "\\n"; }});
         const lines = Array.isArray(stdin) ? [...stdin] : [];
         pyodide.setStdin({stdin: () => (lines.length ? String(lines.shift()) : "")});
         await pyodide.runPythonAsync(code);

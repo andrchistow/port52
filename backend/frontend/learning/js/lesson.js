@@ -136,7 +136,7 @@ function predictExercise(exercise) {
   const node = exercisePrompt(exercise);
   node.append(codeBlock(exercise.payload?.code || "", "", false));
   const input = el("input", { class: "answer-input", type: "text", placeholder: "Введи результат", autocomplete: "off" });
-  input.addEventListener("input", enableCheck);
+  input.addEventListener("input", () => enableCheck());
   node.append(el("label", { class: "field-label" }, "Результат", input));
   currentGetAnswer = () => (input.value.trim() ? { value: input.value } : null);
   return node;
@@ -148,7 +148,7 @@ function fillExercise(exercise) {
   const template = exercise.payload?.template || "";
   const parts = template.split("___");
   const select = el("select", { class: "answer-select", attrs: { "aria-label": "Заполни пропуск" } }, el("option", { value: "" }, "выбери…"), ...blank.options.map((option) => el("option", { value: option }, option)));
-  select.addEventListener("change", enableCheck);
+  select.addEventListener("change", () => enableCheck());
   const pre = el("pre", { class: "code-view fill-view" });
   pre.append(document.createTextNode(parts[0] || ""));
   pre.append(select);
@@ -359,7 +359,7 @@ function codeExercise(exercise) {
     },
     "▶ Запустить",
   );
-  editor.addEventListener("input", enableCheck);
+  editor.addEventListener("input", () => enableCheck());
   node.append(
     el("div", { class: "lesson-editor" }, el("div", { class: "lesson-code-bar" }, el("span", { class: "mono" }, "python"), run), editor, output),
   );

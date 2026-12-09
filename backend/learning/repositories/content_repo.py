@@ -54,6 +54,7 @@ def list_courses(
     sql = f"""
         SELECT c.*, t.slug AS track_slug, t.title AS track_title,
                (SELECT COUNT(*) FROM course_modules m WHERE m.course_version_id = c.current_version_id) AS modules_count,
+               (SELECT COALESCE(SUM(m.estimated_minutes), 0) FROM course_modules m WHERE m.course_version_id = c.current_version_id) AS module_minutes,
                (SELECT COUNT(*) FROM lessons l WHERE l.course_version_id = c.current_version_id AND l.kind = 'lesson') AS lessons_count,
                (SELECT COUNT(*) FROM lessons l WHERE l.course_version_id = c.current_version_id AND l.kind = 'checkpoint') AS checkpoints_count,
                (SELECT COUNT(*) FROM lessons l WHERE l.course_version_id = c.current_version_id AND l.kind = 'project') AS projects_count,
