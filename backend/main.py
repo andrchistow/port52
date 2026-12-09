@@ -1,5 +1,4 @@
 import os
-import sqlite3
 from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
@@ -12,6 +11,7 @@ from pydantic import BaseModel, Field
 
 from auth.router import router as auth_router
 from config import ALLOWED_ORIGINS
+from db.connection import connect as db_connect
 from db.migrate import init_db
 from learning.router import router as learning_router
 from learning.seed import ensure_demo_peers, ensure_demo_user, seed_if_needed, seed_lesson_content
@@ -44,13 +44,7 @@ class PostCreate(BaseModel):
     code: str | None = Field(default=None, max_length=20000)
 
 
-def get_connection() -> sqlite3.Connection:
-    connection = sqlite3.connect(DATABASE_PATH)
-    connection.row_factory = sqlite3.Row
-    return connection
-
-
-def serialize_post(row: sqlite3.Row) -> dict:
+def serialize_post(row) -> dict:
     created_at = datetime.fromisoformat(row["created_at"])
     display_date = created_at.astimezone().strftime("%d.%m.%Y, %H:%M")
 
@@ -94,7 +88,7 @@ def health_check() -> dict[str, str]:
 
 @app.get("/posts")
 def list_posts() -> list[dict]:
-    with closing(get_connection()) as connection:
+    with closing(db_connect(DATABASE_PATH)) as connection:
         rows = connection.execute("SELECT * FROM posts ORDER BY id DESC").fetchall()
     return [serialize_post(row) for row in rows]
 
@@ -109,7 +103,7 @@ def create_post(post: PostCreate) -> dict:
         raise HTTPException(status_code=422, detail="Заголовок и описание не должны быть пустыми.")
 
     created_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    with closing(get_connection()) as connection:
+    with closing(db_connect(DATABASE_PATH)) as connection:
         cursor = connection.execute(
             "INSERT INTO posts (title, body, tag, code, created_at) VALUES (?, ?, ?, ?, ?)",
             (title, body, post.tag, code or None, created_at),

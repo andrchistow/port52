@@ -13,7 +13,9 @@ const emptyState = document.querySelector("#emptyState");
 const searchInput = document.querySelector("#searchInput");
 const toastNode = document.querySelector("#toast");
 let toastTimer;
-const API_BASE_URL = "";
+const host = window.location.hostname;
+const isLocal = host === "localhost" || host === "127.0.0.1";
+const API_BASE_URL = window.P52_API_ORIGIN || (isLocal ? "http://127.0.0.1:8001" : "https://port52.freesrv.com");
 const API_POST_ID_OFFSET = 1_000_000_000;
 
 function addApiPost(apiPost) {
@@ -160,42 +162,84 @@ document.addEventListener("click",event=>{
   if(answer){const post=posts.find(item=>item.id===Number(answer.dataset.answer));showToast(post?.answers?`В демо у вопроса ${post.answers} ответ(а). Полная ветка появится с сервером.`:"Ответов пока нет — начни обсуждение!");}
 });
 
-document.addEventListener("click",async event=>{
-  const button=event.target.closest("[data-run]");
-  if(!button)return;
-  const id=button.dataset.run;
-  const editor=document.querySelector(`[data-code="${id}"]`);
-  const output=document.querySelector(`#output-${id}`);
-  const code=editor.value;
-  output.className="run-output show";output.textContent="Запускаем Python в браузере… впервые может занять несколько секунд.";button.disabled=true;button.textContent="⏳ Запуск…";
-  const workerSource=`
-    self.onmessage=async(event)=>{
-      try{
+// Кешированный Worker для Pyodide
+let pyodideWorkerUrl = null;
+function getPyodideWorkerUrl() {
+  if (pyodideWorkerUrl) return pyodideWorkerUrl;
+  const workerSource = `
+    self.onmessage = async (event) => {
+      try {
         importScripts('https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js');
-        const pyodide=await loadPyodide();
-        pyodide.setStdout({batched:(text)=>self.postMessage({kind:'out',text})});
-        pyodide.setStderr({batched:(text)=>self.postMessage({kind:'err',text})});
+        const pyodide = await loadPyodide();
+        pyodide.setStdout({batched: (text) => self.postMessage({kind: 'out', text})});
+        pyodide.setStderr({batched: (text) => self.postMessage({kind: 'err', text})});
         await pyodide.runPythonAsync(event.data);
-        self.postMessage({kind:'done'});
-      }catch(error){self.postMessage({kind:'error',text:String(error)})}
-    };
-  `;
-  let worker,timeout,printed="";
-  try{
-    const blob=new Blob([workerSource],{type:"text/javascript"});
-    worker=new Worker(URL.createObjectURL(blob));
-    timeout=setTimeout(()=>{worker.terminate();output.textContent="Время выполнения истекло (8 секунд). Проверь цикл в коде.";output.classList.add("error");button.disabled=false;button.textContent="▶ Запустить";},8000);
-    worker.onmessage=message=>{
-      const data=message.data;
-      if(data.kind==="out"||data.kind==="err"){printed+=data.text+"\n";output.textContent=printed.trimEnd();if(data.kind==="err")output.classList.add("error");}
-      if(data.kind==="done"||data.kind==="error"){
-        clearTimeout(timeout);
-        if(data.kind==="error"){output.classList.add("error");output.textContent=(printed?printed+"\n":"")+data.text;}
-        else if(!printed)output.textContent="Готово — программа выполнилась без вывода.";
-        button.disabled=false;button.textContent="▶ Запустить";worker.terminate();
+        self.postMessage({kind: 'done'});
+      } catch (error) {
+        self.postMessage({kind: 'error', text: String(error)});
       }
     };
-    worker.onerror=()=>{clearTimeout(timeout);output.classList.add("error");output.textContent="Не удалось загрузить Python. Проверь подключение к интернету и попробуй снова.";button.disabled=false;button.textContent="▶ Запустить";worker.terminate();};
+  `;
+  const blob = new Blob([workerSource], {type: "text/javascript"});
+  pyodideWorkerUrl = URL.createObjectURL(blob);
+  return pyodideWorkerUrl;
+}
+
+document.addEventListener("click", async event => {
+  const button = event.target.closest("[data-run]");
+  if (!button) return;
+  const id = button.dataset.run;
+  const editor = document.querySelector(`[data-code="${id}"]`);
+  const output = document.querySelector(`#output-${id}`);
+  const code = editor.value;
+  output.className = "run-output show";
+  output.textContent = "Запускаем Python в браузере… впервые может занять несколько секунд.";
+  button.disabled = true;
+  button.textContent = "⏳ Запуск…";
+
+  let worker, timeout, printed = "";
+  try {
+    worker = new Worker(getPyodideWorkerUrl());
+    timeout = setTimeout(() => {
+      worker.terminate();
+      output.textContent = "Время выполнения истекло (8 секунд). Проверь цикл в коде.";
+      output.classList.add("error");
+      button.disabled = false;
+      button.textContent = "▶ Запустить";
+    }, 8000);
+    worker.onmessage = message => {
+      const data = message.data;
+      if (data.kind === "out" || data.kind === "err") {
+        printed += data.text + "\n";
+        output.textContent = printed.trimEnd();
+        if (data.kind === "err") output.classList.add("error");
+      }
+      if (data.kind === "done" || data.kind === "error") {
+        clearTimeout(timeout);
+        if (data.kind === "error") {
+          output.classList.add("error");
+          output.textContent = (printed ? printed + "\n" : "") + data.text;
+        } else if (!printed) output.textContent = "Готово — программа выполнилась без вывода.";
+        button.disabled = false;
+        button.textContent = "▶ Запустить";
+        worker.terminate();
+      }
+    };
+    worker.onerror = () => {
+      clearTimeout(timeout);
+      output.classList.add("error");
+      output.textContent = "Не удалось загрузить Python. Проверь подключение к интернету и попробуй снова.";
+      button.disabled = false;
+      button.textContent = "▶ Запустить";
+      worker.terminate();
+    };
     worker.postMessage(code);
-  }catch(error){clearTimeout(timeout);output.classList.add("error");output.textContent="Браузер не разрешил запустить изолированный код. Открой сайт через локальный сервер (инструкция в README).";button.disabled=false;button.textContent="▶ Запустить";if(worker)worker.terminate();}
+  } catch (error) {
+    clearTimeout(timeout);
+    output.classList.add("error");
+    output.textContent = "Браузер не разрешил запустить изолированный код. Открой сайт через локальный сервер (инструкция в README).";
+    button.disabled = false;
+    button.textContent = "▶ Запустить";
+    if (worker) worker.terminate();
+  }
 });

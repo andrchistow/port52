@@ -4,9 +4,8 @@
 Source of truth: backend/frontend.
 Output: docs/ (served by GitHub Pages).
 
-The forum's app.js expects an absolute API origin on Pages, while the local
-backend serves the same app from the API origin. We keep that difference in one
-place and inject it during the build.
+The build injects P52_API_ORIGIN so both the forum and learning
+frontends use the correct API URL in production.
 """
 
 from __future__ import annotations
@@ -38,18 +37,7 @@ def copy_frontend() -> None:
 
 
 def inject_api_origin(origin: str) -> None:
-    app_js = TARGET / "app.js"
-    text = app_js.read_text(encoding="utf-8")
-    text, count = re.subn(
-        r'const API_BASE_URL = "[^"]*";',
-        f'const API_BASE_URL = "{origin}";',
-        text,
-        count=1,
-    )
-    if count != 1:
-        raise SystemExit("Не найден API_BASE_URL в docs/app.js")
-    app_js.write_text(text, encoding="utf-8")
-
+    # Inject into learning config.js — replace the default production URL
     config_js = TARGET / "learning" / "js" / "config.js"
     config_text = config_js.read_text(encoding="utf-8")
     config_text, count = re.subn(
@@ -61,6 +49,20 @@ def inject_api_origin(origin: str) -> None:
     if count != 1:
         raise SystemExit("Не найден API origin в docs/learning/js/config.js")
     config_js.write_text(config_text, encoding="utf-8")
+
+    # Inject into index.html — set P52_API_ORIGIN for the forum app.js
+    index_html = TARGET / "index.html"
+    html_text = index_html.read_text(encoding="utf-8")
+    # Find </title> and inject the script tag right after it
+    html_text, count = re.subn(
+        r'(<title>[^<]+</title>)',
+        rf'\1<script>window.P52_API_ORIGIN="{origin}";</script>',
+        html_text,
+        count=1,
+    )
+    if count != 1:
+        raise SystemExit("Не найден </title> в docs/index.html")
+    index_html.write_text(html_text, encoding="utf-8")
 
 
 def main() -> None:
