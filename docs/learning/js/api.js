@@ -39,7 +39,7 @@ function loginRedirect() {
   window.location.href = `${loginPage}?return_to=${returnTo}`;
 }
 
-export async function request(base, path, { method = "GET", body, signal, retries = 2 } = {}) {
+export async function request(base, path, { method = "GET", body, signal, retries = 2, timeoutMs = 30000 } = {}) {
   const headers = { Accept: "application/json" };
   if (body !== undefined) headers["Content-Type"] = "application/json";
   const token = getToken();
@@ -49,7 +49,7 @@ export async function request(base, path, { method = "GET", body, signal, retrie
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 15000);
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
       let response;
       try {
         response = await fetch(`${base}${path}`, {
@@ -79,7 +79,7 @@ export async function request(base, path, { method = "GET", body, signal, retrie
     } catch (error) {
       lastError = error;
       if (error?.name === "AbortError") {
-        throw new ApiError(0, { code: "API_TIMEOUT", message: "Сервер не ответил за 15 секунд." });
+        throw new ApiError(0, { code: "API_TIMEOUT", message: `Сервер не ответил за ${Math.ceil(timeoutMs / 1000)} секунд.` });
       }
       if (error instanceof ApiError) throw error;
       if (attempt < retries) {
@@ -118,11 +118,11 @@ export async function apiUpload(path, formData) {
 }
 
 export function apiLearning(path, options) {
-  return request(API_BASE, path, options);
+  return request(API_BASE, path, { timeoutMs: 30000, ...options });
 }
 
 export function apiAuth(path, options) {
-  return request(AUTH_BASE, path, options);
+  return request(AUTH_BASE, path, { timeoutMs: 45000, ...options });
 }
 
 export async function logout() {
