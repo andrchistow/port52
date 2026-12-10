@@ -1,4 +1,21 @@
 /* Shared forum / learning header and account controls. */
+:root {
+  --paper: #f4f9ff;
+  --white: #ffffff;
+  --ink: #122d47;
+  --line: #d6e5f3;
+  --green: #1769aa;
+  --deep: #0c4f80;
+  --muted: #61778e;
+  --orange: #49a8e8;
+  --sea: #123f66;
+  --teal: #2587c4;
+  --sand: #eaf5ff;
+  --gold: #48a8df;
+}
+
+body { background-color: var(--paper); }
+
 .menu-toggle {
   display: none;
   border: 0;
@@ -25,8 +42,8 @@
 .brand-logo { display: block; width: 42px; height: 38px; object-fit: contain; flex: none; }
 .brand-name { color: var(--ink); }
 #authNav { display: flex; align-items: center; gap: 10px; }
-.forum-logout { padding: 6px 10px; border: 1px solid #cbd9ce; border-radius: 4px; color: var(--green); }
-.forum-logout:hover { background: #eaf4ec; }
+.forum-logout { padding: 6px 10px; border: 1px solid #cbd3d9; border-radius: 4px; color: var(--green); }
+.forum-logout:hover { background: #eaf0f4; }
 .profile-button:focus-visible,
 .menu-toggle:focus-visible,
 .top-nav a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
@@ -57,7 +74,7 @@
     z-index: 20;
   }
   .top-nav.is-open { display: flex; }
-  .top-nav a { padding: 12px 0; border-bottom: 1px solid #edf0e9; font-size: 14px; }
+  .top-nav a { padding: 12px 0; border-bottom: 1px solid #e9edf0; font-size: 14px; }
   .top-nav a:last-child { border-bottom: 0; }
   .top-actions { gap: 9px; margin-left: 10px; }
   .profile-button span:last-child { display: inline; }
