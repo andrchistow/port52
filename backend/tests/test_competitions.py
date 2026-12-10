@@ -16,7 +16,9 @@ def test_competition_catalog_and_hidden_tests(client):
     response = client.get("/api/learning/competitions")
     assert response.status_code == 200
     items = response.json()["items"]
-    assert {item["category"] for item in items} >= {"ctf", "cti", "algorithms", "hackathon", "other"}
+    assert {item["category"] for item in items} >= {"ctf", "cti", "algorithms", "hackathon", "olympiad", "other"}
+    olympiad = next(item for item in items if item["category"] == "olympiad")
+    assert olympiad["tasks_count"] == 3
 
     detail = client.get("/api/learning/competitions/ctf-volga")
     assert detail.status_code == 200
@@ -55,7 +57,7 @@ def test_answer_submission_and_scoreboard(client):
 def test_code_submission_runs_or_goes_to_review(client):
     headers = _user(client, "coder@example.com")
     response = client.post(
-        "/api/learning/competitions/tasks/algo-sum/submit",
+        "/api/learning/competitions/tasks/olympiad-a-sum/submit",
         headers=headers,
         json={"kind": "code", "code": "a, b = map(int, input().split())\nprint(a + b)"},
     )

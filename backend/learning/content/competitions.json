@@ -13,9 +13,16 @@
           "description": "В ответе сервера спрятался флаг. Что было в заголовке X-Flag?\n\nHTTP/1.1 200 OK\nServer: kit\nX-Flag: PORT52{HEADER_FLAG}",
           "kind": "answer",
           "points": 100,
-          "payload": {"hint": "Заголовки HTTP — это метаданные ответа."},
+          "payload": {
+            "hint": "Заголовки HTTP — это метаданные ответа."
+          },
           "tests": [
-            {"name": "Флаг", "kind": "exact", "expected": "PORT52{HEADER_FLAG}", "is_hidden": 0}
+            {
+              "name": "Флаг",
+              "kind": "exact",
+              "expected": "PORT52{HEADER_FLAG}",
+              "is_hidden": 0
+            }
           ]
         },
         {
@@ -24,9 +31,16 @@
           "description": "Строка ниже закодирована. Декодируй её и получи флаг: UE9SVDUye0tJVF9GTEFHfQ==",
           "kind": "answer",
           "points": 150,
-          "payload": {"hint": "Это Base64."},
+          "payload": {
+            "hint": "Это Base64."
+          },
           "tests": [
-            {"name": "Флаг", "kind": "exact", "expected": "PORT52{KIT_FLAG}", "is_hidden": 0}
+            {
+              "name": "Флаг",
+              "kind": "exact",
+              "expected": "PORT52{KIT_FLAG}",
+              "is_hidden": 0
+            }
           ]
         },
         {
@@ -35,9 +49,16 @@
           "description": "В логе видно, что сервис слушает необычный порт. Введи только номер порта: 127.0.0.1:8080 -> ?",
           "kind": "answer",
           "points": 200,
-          "payload": {"hint": "После двоеточия."},
+          "payload": {
+            "hint": "После двоеточия."
+          },
           "tests": [
-            {"name": "Порт", "kind": "regex", "pattern": "^8080$", "is_hidden": 0}
+            {
+              "name": "Порт",
+              "kind": "regex",
+              "pattern": "^8080$",
+              "is_hidden": 0
+            }
           ]
         }
       ]
@@ -55,9 +76,16 @@
           "description": "В логе повторяется один внешний адрес. Введи его: 10.0.0.5 - - \"GET /\" 200; 203.0.113.42 - - \"GET /login\" 401; 203.0.113.42 - - \"GET /admin\" 403",
           "kind": "answer",
           "points": 100,
-          "payload": {"hint": "Внутренний адрес начинается с 10."},
+          "payload": {
+            "hint": "Внутренний адрес начинается с 10."
+          },
           "tests": [
-            {"name": "IP", "kind": "exact", "expected": "203.0.113.42", "is_hidden": 0}
+            {
+              "name": "IP",
+              "kind": "exact",
+              "expected": "203.0.113.42",
+              "is_hidden": 0
+            }
           ]
         },
         {
@@ -66,9 +94,16 @@
           "description": "Какой алгоритм дал хеш e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855?",
           "kind": "answer",
           "points": 150,
-          "payload": {"hint": "Это хеш пустой строки."},
+          "payload": {
+            "hint": "Это хеш пустой строки."
+          },
           "tests": [
-            {"name": "Алгоритм", "kind": "regex", "pattern": "^(sha-?256|sha256)$", "is_hidden": 0}
+            {
+              "name": "Алгоритм",
+              "kind": "regex",
+              "pattern": "^(sha-?256|sha256)$",
+              "is_hidden": 0
+            }
           ]
         }
       ]
@@ -86,10 +121,25 @@
           "description": "Считай два целых числа из stdin и выведи их сумму.",
           "kind": "code",
           "points": 100,
-          "payload": {"language": "python", "starter_code": "a, b = map(int, input().split())\n# выведи сумму\n"},
+          "payload": {
+            "language": "python",
+            "starter_code": "a, b = map(int, input().split())\n# выведи сумму\n"
+          },
           "tests": [
-            {"name": "2 + 3", "kind": "stdout", "input": "2 3\n", "expected": "5\n", "is_hidden": 0},
-            {"name": "Граница", "kind": "stdout", "input": "-10 10\n", "expected": "0\n", "is_hidden": 1}
+            {
+              "name": "2 + 3",
+              "kind": "stdout",
+              "input": "2 3\n",
+              "expected": "5\n",
+              "is_hidden": 0
+            },
+            {
+              "name": "Граница",
+              "kind": "stdout",
+              "input": "-10 10\n",
+              "expected": "0\n",
+              "is_hidden": 1
+            }
           ]
         },
         {
@@ -98,10 +148,25 @@
           "description": "Считай два целых числа и выведи большее.",
           "kind": "code",
           "points": 150,
-          "payload": {"language": "python", "starter_code": "a, b = map(int, input().split())\n# выведи максимум\n"},
+          "payload": {
+            "language": "python",
+            "starter_code": "a, b = map(int, input().split())\n# выведи максимум\n"
+          },
           "tests": [
-            {"name": "3 и 7", "kind": "stdout", "input": "3 7\n", "expected": "7\n", "is_hidden": 0},
-            {"name": "Равные", "kind": "stdout", "input": "5 5\n", "expected": "5\n", "is_hidden": 1}
+            {
+              "name": "3 и 7",
+              "kind": "stdout",
+              "input": "3 7\n",
+              "expected": "7\n",
+              "is_hidden": 0
+            },
+            {
+              "name": "Равные",
+              "kind": "stdout",
+              "input": "5 5\n",
+              "expected": "5\n",
+              "is_hidden": 1
+            }
           ]
         }
       ]
@@ -119,7 +184,10 @@
           "description": "Загрузи .zip, .py или .md с прототипом. Внутри должны быть инструкция запуска и описание сценария.",
           "kind": "file",
           "points": 300,
-          "payload": {"accept": ".zip,.py,.md,.txt", "max_mb": 10},
+          "payload": {
+            "accept": ".zip,.py,.md,.txt",
+            "max_mb": 10
+          },
           "tests": []
         }
       ]
@@ -137,9 +205,113 @@
           "description": "Какая команда сделает файл исполняемым для владельца? Введи команду без лишних пробелов.",
           "kind": "answer",
           "points": 100,
-          "payload": {"hint": "chmod +x."},
+          "payload": {
+            "hint": "chmod +x."
+          },
           "tests": [
-            {"name": "Команда", "kind": "regex", "pattern": "^chmod\\s+\\+x\\s+\\S+$", "is_hidden": 0}
+            {
+              "name": "Команда",
+              "kind": "regex",
+              "pattern": "^chmod\\s+\\+x\\s+\\S+$",
+              "is_hidden": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "olympiad-volga",
+      "title": "Олимпиада: Волжский контест",
+      "short_description": "Контест-задачи на ввод, вывод и алгоритмическое мышление.",
+      "description": "Олимпиадный формат: A, B, C. Решение — Python-код, который запускается в изолированной песочнице. Проверяются открытые и скрытые тесты. Решения можно отправлять повторно, в зачёт идёт лучший результат.",
+      "category": "olympiad",
+      "tasks": [
+        {
+          "slug": "olympiad-a-sum",
+          "title": "A. Сумма",
+          "description": "Считай два целых числа из stdin и выведи их сумму.",
+          "kind": "code",
+          "points": 100,
+          "payload": {
+            "language": "python",
+            "starter_code": "a, b = map(int, input().split())\n# выведи сумму\n"
+          },
+          "tests": [
+            {
+              "name": "2 3",
+              "kind": "stdout",
+              "input": "2 3\n",
+              "expected": "5\n",
+              "is_hidden": 0
+            },
+            {
+              "name": "Граница",
+              "kind": "stdout",
+              "input": "-100 100\n",
+              "expected": "0\n",
+              "is_hidden": 1
+            }
+          ]
+        },
+        {
+          "slug": "olympiad-b-max",
+          "title": "B. Максимум из двух",
+          "description": "Считай два целых числа и выведи большее.",
+          "kind": "code",
+          "points": 150,
+          "payload": {
+            "language": "python",
+            "starter_code": "a, b = map(int, input().split())\n# выведи максимум\n"
+          },
+          "tests": [
+            {
+              "name": "3 7",
+              "kind": "stdout",
+              "input": "3 7\n",
+              "expected": "7\n",
+              "is_hidden": 0
+            },
+            {
+              "name": "Равные",
+              "kind": "stdout",
+              "input": "5 5\n",
+              "expected": "5\n",
+              "is_hidden": 1
+            }
+          ]
+        },
+        {
+          "slug": "olympiad-c-palindrome",
+          "title": "C. Палиндром",
+          "description": "Считай строку без пробелов. Выведи YES, если она читается одинаково в обе стороны, иначе NO.",
+          "kind": "code",
+          "points": 200,
+          "payload": {
+            "language": "python",
+            "starter_code": "s = input().strip()\n# выведи YES или NO\n"
+          },
+          "tests": [
+            {
+              "name": "level",
+              "kind": "stdout",
+              "input": "level\n",
+              "expected": "YES\n",
+              "is_hidden": 0
+            },
+            {
+              "name": "kit",
+              "kind": "stdout",
+              "input": "kit\n",
+              "expected": "NO\n",
+              "is_hidden": 1
+            },
+            {
+              "name": "Одинаковые",
+              "kind": "stdout",
+              "input": "aaaa\n",
+              "expected": "YES\n",
+              "is_hidden": 1
+            }
           ]
         }
       ]

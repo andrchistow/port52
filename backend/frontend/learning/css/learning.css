@@ -834,3 +834,6 @@ body {
   .competition-task-page { padding-bottom: 20px; }
   .competition-card h3 { font-size: 18px; }
 }
+
+.competition-card-top.competition-olympiad { background: linear-gradient(110deg, #3b2f52, #7a5a8f); }
+.competition-category.competition-olympiad { background: #eee6f4; color: #5a3f72; }

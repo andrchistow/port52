@@ -15,7 +15,7 @@ class CompetitionCreate(BaseModel):
     title: str = Field(min_length=3, max_length=160)
     short_description: str = Field(min_length=3, max_length=300)
     description: str = Field(min_length=3, max_length=5000)
-    category: str = Field(pattern="^(ctf|cti|algorithms|hackathon|other)$")
+    category: str = Field(pattern="^(ctf|cti|algorithms|hackathon|olympiad|other)$")
 
 
 class TestCreate(BaseModel):

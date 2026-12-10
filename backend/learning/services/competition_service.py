@@ -12,6 +12,7 @@ CATEGORY_LABELS = {
     "cti": "CTI",
     "algorithms": "Алгоритмы",
     "hackathon": "Хакатоны",
+    "olympiad": "Олимпиады",
     "other": "Другое",
 }
 
