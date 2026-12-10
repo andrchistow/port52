@@ -1,0 +1,148 @@
+{
+  "competitions": [
+    {
+      "slug": "ctf-volga",
+      "title": "CTF: Волжский рейд",
+      "short_description": "Найди флаги в логах, заголовках и кодировках.",
+      "description": "Классический CTF для разминки: три задания на внимательность и базовые кодировки. Флаги имеют формат PORT52{...}. Тесты проверяются на сервере, ответы не показываются.",
+      "category": "ctf",
+      "tasks": [
+        {
+          "slug": "ctf-header-flag",
+          "title": "Флаг в заголовке",
+          "description": "В ответе сервера спрятался флаг. Что было в заголовке X-Flag?\n\nHTTP/1.1 200 OK\nServer: kit\nX-Flag: PORT52{HEADER_FLAG}",
+          "kind": "answer",
+          "points": 100,
+          "payload": {"hint": "Заголовки HTTP — это метаданные ответа."},
+          "tests": [
+            {"name": "Флаг", "kind": "exact", "expected": "PORT52{HEADER_FLAG}", "is_hidden": 0}
+          ]
+        },
+        {
+          "slug": "ctf-base64",
+          "title": "Кодировка",
+          "description": "Строка ниже закодирована. Декодируй её и получи флаг: UE9SVDUye0tJVF9GTEFHfQ==",
+          "kind": "answer",
+          "points": 150,
+          "payload": {"hint": "Это Base64."},
+          "tests": [
+            {"name": "Флаг", "kind": "exact", "expected": "PORT52{KIT_FLAG}", "is_hidden": 0}
+          ]
+        },
+        {
+          "slug": "ctf-port",
+          "title": "Скрытый порт",
+          "description": "В логе видно, что сервис слушает необычный порт. Введи только номер порта: 127.0.0.1:8080 -> ?",
+          "kind": "answer",
+          "points": 200,
+          "payload": {"hint": "После двоеточия."},
+          "tests": [
+            {"name": "Порт", "kind": "regex", "pattern": "^8080$", "is_hidden": 0}
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cti-trace",
+      "title": "CTI: Цифровой след",
+      "short_description": "Разбери индикаторы и найди источник активности.",
+      "description": "Небольшая разведка по логам: IP, User-Agent и хеш. Каждое задание проверяется тестом автора.",
+      "category": "cti",
+      "tasks": [
+        {
+          "slug": "cti-ip",
+          "title": "IP из лога",
+          "description": "В логе повторяется один внешний адрес. Введи его: 10.0.0.5 - - \"GET /\" 200; 203.0.113.42 - - \"GET /login\" 401; 203.0.113.42 - - \"GET /admin\" 403",
+          "kind": "answer",
+          "points": 100,
+          "payload": {"hint": "Внутренний адрес начинается с 10."},
+          "tests": [
+            {"name": "IP", "kind": "exact", "expected": "203.0.113.42", "is_hidden": 0}
+          ]
+        },
+        {
+          "slug": "cti-hash",
+          "title": "Хеш",
+          "description": "Какой алгоритм дал хеш e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855?",
+          "kind": "answer",
+          "points": 150,
+          "payload": {"hint": "Это хеш пустой строки."},
+          "tests": [
+            {"name": "Алгоритм", "kind": "regex", "pattern": "^(sha-?256|sha256)$", "is_hidden": 0}
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "algo-start",
+      "title": "Алгоритмы: быстрый старт",
+      "short_description": "Две задачи на ввод, вывод и базовую логику.",
+      "description": "Решения загружаются как Python-код. Сервер запускает его в изолированной песочнице и сравнивает stdout с тестами автора. Скрытые тесты не показываются.",
+      "category": "algorithms",
+      "tasks": [
+        {
+          "slug": "algo-sum",
+          "title": "Сумма двух чисел",
+          "description": "Считай два целых числа из stdin и выведи их сумму.",
+          "kind": "code",
+          "points": 100,
+          "payload": {"language": "python", "starter_code": "a, b = map(int, input().split())\n# выведи сумму\n"},
+          "tests": [
+            {"name": "2 + 3", "kind": "stdout", "input": "2 3\n", "expected": "5\n", "is_hidden": 0},
+            {"name": "Граница", "kind": "stdout", "input": "-10 10\n", "expected": "0\n", "is_hidden": 1}
+          ]
+        },
+        {
+          "slug": "algo-max",
+          "title": "Максимум из двух",
+          "description": "Считай два целых числа и выведи большее.",
+          "kind": "code",
+          "points": 150,
+          "payload": {"language": "python", "starter_code": "a, b = map(int, input().split())\n# выведи максимум\n"},
+          "tests": [
+            {"name": "3 и 7", "kind": "stdout", "input": "3 7\n", "expected": "7\n", "is_hidden": 0},
+            {"name": "Равные", "kind": "stdout", "input": "5 5\n", "expected": "5\n", "is_hidden": 1}
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hackathon-port",
+      "title": "Хакатон: Портовый трекер",
+      "short_description": "Загрузи прототип решения и описание.",
+      "description": "Хакатонный трек: пришли архив или файл с прототипом. Решение сохраняется на платформе и ждёт проверки создателем.",
+      "category": "hackathon",
+      "tasks": [
+        {
+          "slug": "hackathon-submit",
+          "title": "Прототип трекера",
+          "description": "Загрузи .zip, .py или .md с прототипом. Внутри должны быть инструкция запуска и описание сценария.",
+          "kind": "file",
+          "points": 300,
+          "payload": {"accept": ".zip,.py,.md,.txt", "max_mb": 10},
+          "tests": []
+        }
+      ]
+    },
+    {
+      "slug": "linux-other",
+      "title": "Другое: Linux-разминка",
+      "short_description": "Одна команда, один ответ.",
+      "description": "Небольшая задача на знание Linux. Ответ проверяется тестом автора.",
+      "category": "other",
+      "tasks": [
+        {
+          "slug": "linux-permissions",
+          "title": "Права файла",
+          "description": "Какая команда сделает файл исполняемым для владельца? Введи команду без лишних пробелов.",
+          "kind": "answer",
+          "points": 100,
+          "payload": {"hint": "chmod +x."},
+          "tests": [
+            {"name": "Команда", "kind": "regex", "pattern": "^chmod\\s+\\+x\\s+\\S+$", "is_hidden": 0}
+          ]
+        }
+      ]
+    }
+  ]
+}

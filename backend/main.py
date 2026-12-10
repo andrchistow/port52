@@ -14,7 +14,7 @@ from config import ALLOWED_ORIGINS
 from db.connection import connect as db_connect
 from db.migrate import init_db
 from learning.router import router as learning_router
-from learning.seed import ensure_demo_peers, ensure_demo_user, seed_if_needed, seed_lesson_content
+from learning.seed import ensure_demo_peers, ensure_demo_user, seed_competitions, seed_if_needed, seed_lesson_content
 
 
 DATABASE_PATH = Path(
@@ -69,6 +69,7 @@ def serialize_post(row) -> dict:
 init_db()
 seed_if_needed()
 seed_lesson_content()
+seed_competitions()
 ensure_demo_user()
 ensure_demo_peers()
 

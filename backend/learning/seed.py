@@ -432,3 +432,75 @@ def ensure_demo_peers() -> None:
         connection.commit()
     finally:
         connection.close()
+
+
+def seed_competitions() -> None:
+    path = Path(__file__).resolve().parent / "content" / "competitions.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    connection = connect()
+    try:
+        for competition in payload.get("competitions", []):
+            exists = connection.execute(
+                "SELECT id FROM competitions WHERE slug = ?", (competition["slug"],)
+            ).fetchone()
+            if exists is not None:
+                continue
+            cursor = connection.execute(
+                """
+                INSERT INTO competitions(
+                    slug, title, short_description, description, category, status
+                ) VALUES(?, ?, ?, ?, ?, 'published')
+                """,
+                (
+                    competition["slug"],
+                    competition["title"],
+                    competition["short_description"],
+                    competition["description"],
+                    competition["category"],
+                ),
+            )
+            competition_id = cursor.lastrowid
+            for index, task in enumerate(competition.get("tasks", []), start=1):
+                task_cursor = connection.execute(
+                    """
+                    INSERT INTO competition_tasks(
+                        competition_id, slug, title, description, kind, points,
+                        payload_json, sort_order
+                    ) VALUES(?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        competition_id,
+                        task["slug"],
+                        task["title"],
+                        task["description"],
+                        task.get("kind", "answer"),
+                        task.get("points", 100),
+                        _json(task.get("payload", {})),
+                        index * 10,
+                    ),
+                )
+                task_id = task_cursor.lastrowid
+                for test_index, test in enumerate(task.get("tests", []), start=1):
+                    connection.execute(
+                        """
+                        INSERT INTO competition_tests(
+                            task_id, name, kind, input, expected, pattern,
+                            is_hidden, weight, timeout_ms, sort_order
+                        ) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        """,
+                        (
+                            task_id,
+                            test.get("name", f"Тест {test_index}"),
+                            test.get("kind", "exact"),
+                            test.get("input", ""),
+                            test.get("expected"),
+                            test.get("pattern"),
+                            1 if test.get("is_hidden") else 0,
+                            test.get("weight", 1.0),
+                            test.get("timeout_ms", 3000),
+                            test_index,
+                        ),
+                    )
+        connection.commit()
+    finally:
+        connection.close()

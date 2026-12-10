@@ -757,3 +757,80 @@ body {
 @media (max-width: 700px) {
   .podium > :nth-child(2) { order: -1; }
 }
+
+/* ------------------------------------------------------------ competitions */
+.competition-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+.competition-head h1 em { color: var(--orange); }
+.competition-stats { min-width: 180px; padding: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+.competition-stats strong { display: block; font: 800 38px var(--sans); color: var(--green); letter-spacing: -2px; margin: 6px 0; }
+.competition-stats span { display: block; font-size: 10px; color: var(--muted); }
+.competition-filters { display: flex; gap: 7px; flex-wrap: wrap; margin: 10px 0 24px; }
+.competition-chip { border: 1px solid var(--line); background: var(--white); color: #566b65; border-radius: 99px; padding: 7px 12px; font: 10px var(--mono); cursor: pointer; }
+.competition-chip.active { background: var(--green); border-color: var(--green); color: white; }
+.competition-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.competition-card { background: var(--white); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+.competition-card:hover { transform: translateY(-3px); box-shadow: 0 16px 30px #17252312; }
+.competition-card-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; color: #eaf4ea; background: linear-gradient(110deg, #0b3b4a, #127c74); }
+.competition-card-top .mono { font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
+.competition-card-top.competition-ctf { background: linear-gradient(110deg, #0b3b4a, #1d5d6b); }
+.competition-card-top.competition-cti { background: linear-gradient(110deg, #123f4a, #4b7f6c); }
+.competition-card-top.competition-algorithms { background: linear-gradient(110deg, #153f47, #7a5a3a); }
+.competition-card-top.competition-hackathon { background: linear-gradient(110deg, #3f2f2a, #b2603d); }
+.competition-card-top.competition-other { background: linear-gradient(110deg, #2a3f45, #6a7c7e); }
+.competition-card h3 { margin: 18px 18px 8px; font-size: 20px; line-height: 1.2; }
+.competition-card h3 a { color: var(--ink); }
+.competition-card p { margin: 0 18px; line-height: 1.65; }
+.competition-meta { display: flex; gap: 12px; flex-wrap: wrap; margin: 14px 18px; color: var(--muted); font: 9px var(--mono); }
+.competition-action { margin: auto 18px 18px; align-self: flex-start; }
+.competition-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+.competition-hero { padding: 10px 0 24px; }
+.competition-category { display: inline-block; padding: 5px 9px; border-radius: 99px; background: #e3f0e4; color: #1b5a49; font: 9px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.competition-category.competition-ctf { background: #e1edf0; color: #245a66; }
+.competition-category.competition-cti { background: #e4efe9; color: #316151; }
+.competition-category.competition-algorithms { background: #f4ebdf; color: #7a5327; }
+.competition-category.competition-hackathon { background: #f7e3df; color: #8d352c; }
+.competition-hero h1 { font-size: clamp(32px, 4.6vw, 50px); line-height: 1.06; letter-spacing: -2px; margin: 14px 0; }
+.competition-hero-meta { display: flex; gap: 16px; flex-wrap: wrap; color: var(--muted); font: 11px var(--mono); margin-top: 16px; }
+.competition-my { color: var(--green); font-weight: 700; }
+.competition-tasks { border: 1px solid var(--line); border-radius: 10px; background: var(--white); padding: 18px; }
+.competition-task { display: grid; grid-template-columns: 38px 1fr 20px; gap: 12px; align-items: center; padding: 13px 8px; border-bottom: 1px solid #edf0e9; color: var(--ink); }
+.competition-task:last-of-type { border-bottom: 0; }
+.competition-task:hover { background: #f6f9f6; }
+.competition-task-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 8px; background: #edf5f2; color: var(--green); font: 700 11px var(--mono); }
+.competition-task.is-solved .competition-task-mark { background: var(--green); color: white; }
+.competition-task-copy { display: flex; flex-direction: column; gap: 3px; }
+.competition-task-copy .mono { color: var(--muted); font-size: 9px; }
+.competition-task-arrow { color: var(--muted); }
+.competition-board { border: 1px solid var(--line); border-radius: 10px; background: var(--white); padding: 18px; }
+.competition-board h3 { margin: 6px 0 14px; }
+.competition-board-row { display: grid; grid-template-columns: 30px 1fr auto; gap: 8px; padding: 8px 0; border-bottom: 1px solid #edf0e9; font-size: 12px; }
+.competition-board-row .mono { color: var(--muted); font-size: 9px; }
+.competition-board-row strong { color: var(--green); font: 700 10px var(--mono); }
+.competition-task-page { max-width: 860px; margin: 0 auto; }
+.competition-task-head { display: flex; justify-content: space-between; align-items: center; margin: 20px 0 8px; }
+.competition-task-head .mono { color: var(--muted); }
+.competition-task-page h1 { font-size: clamp(30px, 4vw, 46px); letter-spacing: -1.8px; margin: 8px 0 16px; }
+.competition-description { white-space: pre-wrap; line-height: 1.8; color: #46564f; font-size: 15px; }
+.competition-answer { max-width: 100%; }
+.competition-code { margin-top: 20px; }
+.competition-code .code-editor { min-height: 220px; }
+.competition-upload { border: 1px dashed #a9c8ae; border-radius: 10px; padding: 18px; margin-top: 18px; background: #fbfbf7; }
+.competition-file { margin-top: 10px; font-size: 12px; }
+.competition-submit { display: flex; align-items: center; gap: 14px; margin-top: 20px; flex-wrap: wrap; }
+.competition-result { margin-top: 20px; padding: 16px 18px; border-radius: 9px; border: 1px solid var(--line); }
+.competition-result.is-passed { background: #e3f0e4; border-color: #b9d3c7; color: #1f5a43; }
+.competition-result.is-failed { background: #f7e3df; border-color: #e7b8b2; color: #8d352c; }
+.competition-result.is-pending { background: #f7ecd8; border-color: #e3c9a0; color: #755019; }
+.competition-result h3 { margin: 0 0 6px; }
+.competition-result p { margin: 0 0 8px; }
+.competition-test-list { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.competition-test { display: flex; gap: 8px; font-size: 11px; color: #7a3b34; }
+.competition-test.is-ok { color: #1f5a43; }
+.competition-history { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 16px; }
+.competition-history-row { display: grid; grid-template-columns: 90px 1fr auto; gap: 10px; padding: 7px 0; border-bottom: 1px solid #edf0e9; font-size: 11px; color: var(--muted); }
+@media (max-width: 820px) {
+  .competition-grid, .competition-layout { grid-template-columns: 1fr; }
+  .competition-stats { width: 100%; }
+  .competition-task-page { padding-bottom: 20px; }
+  .competition-card h3 { font-size: 18px; }
+}

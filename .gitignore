@@ -9,3 +9,4 @@ backend/.pytest_cache/
 *.png
 Форум платформы полная.md
 forum-vsuvt1.1/
+backend/media/

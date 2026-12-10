@@ -79,6 +79,32 @@ export async function request(base, path, { method = "GET", body, signal, retrie
   throw lastError || new ApiError(0, { code: "NETWORK", message: "Нет связи с сервером. Проверь интернет." });
 }
 
+
+export async function apiUpload(path, formData) {
+  const token = getToken();
+  const headers = token ? { Authorization: `Bearer ${token}` } : {};
+  let response;
+  try {
+    response = await fetch(`${API_BASE}${path}`, {
+      method: "POST",
+      headers,
+      credentials: "omit",
+      body: formData,
+    });
+  } catch {
+    throw new ApiError(0, { code: "NETWORK", message: "Нет связи с сервером." });
+  }
+  const data = await response.json().catch(() => null);
+  if (!response.ok) {
+    if (response.status === 401 && token) {
+      clearSession();
+      loginRedirect();
+    }
+    throw new ApiError(response.status, data?.detail || data);
+  }
+  return data;
+}
+
 export function apiLearning(path, options) {
   return request(API_BASE, path, options);
 }
