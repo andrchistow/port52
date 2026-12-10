@@ -1,4 +1,5 @@
 /* Дополнительные стили интерфейса поверх основной темы. */
+@import url("navigation-stability.css");
 .scroll-progress{position:fixed;z-index:20;inset:0 0 auto;height:3px;pointer-events:none}.scroll-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#e77c4d,#7cb38b,#0e6252);transition:width .08s linear}
 .hero-visual{isolation:isolate}.river-art{z-index:0}.code-window,.visual-top,.visual-foot{z-index:1}.sun{animation:sun-glow 6s ease-in-out infinite alternate}.boat{animation:boat-drift 5s ease-in-out infinite}.river-line{animation:river-flow 8s ease-in-out infinite alternate}.river-two{animation-delay:-3s}.river-three{animation-delay:-5s}
 @keyframes sun-glow{from{box-shadow:0 0 38px #e2ac6930;transform:scale(.98)}to{box-shadow:0 0 72px #e2ac6970;transform:scale(1.04)}}
