@@ -116,7 +116,7 @@ function render(data) {
       "section",
       { class: "competition-task-page" },
       el("a", { class: "text-link", href: `competition.html?slug=${encodeURIComponent(task.competition.slug)}` }, `← ${task.competition.title}`),
-      el("div", { class: "competition-task-head" }, el("span", { class: `competition-category competition-${task.competition.category}` }, task.competition.category), el("span", { class: "mono" }, `${task.points} миль`)),
+      el("div", { class: "competition-task-head" }, el("span", { class: `competition-category competition-${task.competition.category}` }, task.competition.category_label || task.competition.category), el("span", { class: "mono" }, `${task.points} миль`)),
       el("h1", {}, task.title),
       el("p", { class: "competition-description" }, task.description),
       isAnswer ? el("label", { class: "field-label" }, "Ответ", input) : null,

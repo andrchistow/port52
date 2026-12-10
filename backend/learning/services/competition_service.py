@@ -128,6 +128,7 @@ def task_detail(connection, slug, user_id):
                 "slug": task["competition_slug"],
                 "title": task["competition_title"],
                 "category": task["competition_category"],
+                "category_label": CATEGORY_LABELS.get(task["competition_category"], task["competition_category"]),
             },
         },
         "tests_count": len(competition_repo.get_tests(connection, task["id"])),
