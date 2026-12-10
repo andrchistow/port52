@@ -7,7 +7,7 @@ const filters = document.querySelector("#competitionFilters");
 const grid = document.querySelector("#competitionGrid");
 const statusNode = document.querySelector("#competitionStatus");
 let all = [];
-let category = "";
+let category = new URLSearchParams(location.search).get("category") || "";
 
 function renderFilters(categories) {
   const items = [["", "Все"], ...Object.entries(categories || {})];
@@ -76,7 +76,9 @@ async function load() {
   try {
     const data = await apiLearning("/competitions");
     all = data.items || [];
-    renderFilters(data.categories || {});
+    const categories = data.categories || {};
+    if (category && !Object.hasOwn(categories, category)) category = "";
+    renderFilters(categories);
     renderGrid();
   } catch (error) {
     showStatus(statusNode, error.message, "error");

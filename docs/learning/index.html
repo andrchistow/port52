@@ -17,7 +17,7 @@
   <header class="topbar">
     <a class="brand" href="../index.html"><img class="brand-logo" src="assets/kit-whale.png" alt=""><span class="brand-name">кИТ</span><span class="brand-divider"></span><span class="brand-caption">сообщество<br>ВГУВТ</span></a>
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-controls="siteNav" aria-expanded="false">☰</button>
-    <nav class="top-nav" id="siteNav" aria-label="Основная навигация"><a href="../index.html#feed">Обсуждения</a><a class="nav-active" href="index.html">Обучение</a><a href="leaderboard.html">Рейтинг</a></nav>
+    <nav class="top-nav" id="siteNav" aria-label="Основная навигация"><a href="../index.html#feed">Обсуждения</a><a class="nav-active" href="index.html">Обучение</a><a href="catalog.html">Курсы</a><a href="competitions.html">Соревнования</a><a href="stats.html">Журнал</a><a href="leaderboard.html">Рейтинг</a></nav>
     <div class="top-actions" id="authNav"></div>
   </header>
   <main class="learning-wrap">
@@ -58,15 +58,26 @@
         <div><div class="eyebrow">ДЕРЖАТЬ КУРС</div><h2>Твой фарватер</h2></div>
         <a class="text-link" href="catalog.html">Все курсы <span>→</span></a>
       </div>
-      <div id="continueBlock" class="learning-card"></div>
+      <div id="continueBlock" class="learning-card"><p class="muted">Подбираем курс…</p></div>
       <div id="homeStatus" class="learning-status" hidden></div>
+    </section>
+
+    <section class="learning-section">
+      <a class="olympiad-banner" href="competitions.html?category=olympiad">
+        <div>
+          <div class="eyebrow">ОЛИМПИАДЫ · CTF · ХАКАТОНЫ</div>
+          <h2>Проверь себя в деле</h2>
+          <p>Алгоритмы, олимпиады, CTF и проектные задачи — выбери свой вызов.</p>
+        </div>
+        <span class="button button-primary">К соревнованиям <span>↗</span></span>
+      </a>
     </section>
 
     <section class="learning-section">
       <div class="section-heading">
         <div><div class="eyebrow">ГАВАНИ</div><h2>Курсы</h2></div>
       </div>
-      <div id="courseGrid" class="course-grid"></div>
+      <div id="courseGrid" class="course-grid"><p class="muted">Загружаем курсы…</p></div>
     </section>
 
     <section class="learning-section learning-two-col">
