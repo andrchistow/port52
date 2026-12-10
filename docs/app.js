@@ -18,6 +18,51 @@ const isLocal = host === "localhost" || host === "127.0.0.1";
 const API_BASE_URL = window.P52_API_ORIGIN || (isLocal ? "http://127.0.0.1:8001" : "https://port52.freesrv.com");
 const API_POST_ID_OFFSET = 1_000_000_000;
 
+const menuToggle = document.querySelector("#menuToggle");
+const topNav = document.querySelector("#siteNav");
+if (menuToggle && topNav) {
+  const setMenuOpen = (open) => {
+    topNav.classList.toggle("is-open", open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.textContent = open ? "×" : "☰";
+  };
+  menuToggle.addEventListener("click", () => setMenuOpen(!topNav.classList.contains("is-open")));
+  topNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenuOpen(false)));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setMenuOpen(false);
+  });
+  document.addEventListener("click", (event) => {
+    if (!topNav.contains(event.target) && !menuToggle.contains(event.target)) setMenuOpen(false);
+  });
+}
+
+function renderForumAuth() {
+  const container = document.querySelector("#authNav");
+  if (!container) return;
+  let user = null;
+  try { user = JSON.parse(sessionStorage.getItem("p52_user") || "null"); } catch {}
+  if (!user) {
+    container.innerHTML = '<a class="profile-button" id="authControl" href="learning/login.html"><span class="avatar avatar-you">Я</span><span>Войти</span></a>';
+    return;
+  }
+  const name = String(user.display_name || user.email || "Пользователь");
+  container.innerHTML = `<span class="forum-user-name">${escapeHTML(name)}</span><button class="profile-button forum-logout" id="authControl" type="button"><span>Выйти</span></button>`;
+  container.querySelector("#authControl").addEventListener("click", async () => {
+    const token = sessionStorage.getItem("p52_token");
+    if (token) {
+      try {
+        await fetch(`${API_BASE_URL}/api/auth/logout`, {
+          method: "POST", headers: { Authorization: `Bearer ${token}` }, credentials: "omit",
+        });
+      } catch {}
+    }
+    sessionStorage.removeItem("p52_token");
+    sessionStorage.removeItem("p52_user");
+    renderForumAuth();
+  });
+}
+renderForumAuth();
+
 function addApiPost(apiPost) {
   const post = {...apiPost, id:API_POST_ID_OFFSET + Number(apiPost.id)};
   const existing = posts.find(item => item.id === post.id);
@@ -98,7 +143,15 @@ document.querySelector("#clearFilters").addEventListener("click", () => {state.f
 document.querySelector("#loadMore").addEventListener("click", () => {state.expanded=true;render();});
 
 const askDialog = document.querySelector("#askDialog");
-function openAsk(){askDialog.showModal();}
+function openAsk(prefill = {}) {
+  const form = document.querySelector("#questionForm");
+  form.reset();
+  for (const field of ["title", "body", "code"]) {
+    if (prefill[field]) form.elements[field].value = prefill[field];
+  }
+  askDialog.showModal();
+  if (prefill.title) form.elements.title.focus();
+}
 ["#askHero","#askFeed","#askSide"].forEach(selector=>document.querySelector(selector).addEventListener("click",openAsk));
 document.querySelector("#closeDialog").addEventListener("click",()=>askDialog.close());
 askDialog.addEventListener("click",event=>{if(event.target===askDialog)askDialog.close();});
@@ -144,10 +197,11 @@ document.querySelector("#questionForm").addEventListener("submit",async event=>{
   }
 });
 
-const loginDialog = document.querySelector("#loginDialog");
-document.querySelector("#loginButton").addEventListener("click",()=>loginDialog.showModal());
-document.querySelector("#closeLogin").addEventListener("click",()=>loginDialog.close());
-document.querySelector("#loginDone").addEventListener("click",()=>loginDialog.close());
+const questionParams = new URLSearchParams(location.search);
+if (questionParams.get("ask") === "1") {
+  openAsk({ title: questionParams.get("title") || "", body: questionParams.get("body") || "", code: questionParams.get("code") || "" });
+  history.replaceState(null, "", `${location.pathname}#feed`);
+}
 
 document.addEventListener("click",event=>{
   const tagButton=event.target.closest("[data-tag]");

@@ -72,7 +72,7 @@ export function courseCard(course) {
     el(
       "div",
       { class: "course-card-cover" },
-      el("span", { class: "mono" }, course.track?.title || "КИТ"),
+      el("span", { class: "mono" }, course.track?.title || "кИТ"),
       el("span", { class: "cover-glyph" }, "</>"),
       el("span", { class: "cover-level" }, course.level === "beginner" ? "START" : course.level.toUpperCase()),
     ),
@@ -113,23 +113,28 @@ export function hideStatus(node) {
 }
 
 export function renderAuthNav(container) {
-  const user = JSON.parse(sessionStorage.getItem("p52_user") || "null");
+  let user = null;
+  try {
+    user = JSON.parse(sessionStorage.getItem("p52_user") || "null");
+  } catch {
+    sessionStorage.removeItem("p52_user");
+  }
   if (!user) {
     container.replaceChildren(
-      el("a", { class: "button button-outline", href: "login.html" }, "Войти"),
+      el("a", { class: "profile-button", href: "login.html" }, el("span", { class: "avatar avatar-you" }, "Я"), el("span", {}, "Войти")),
     );
     return;
   }
   const xp = el("span", { class: "xp-badge", title: "Учебные мили" }, "⚓ … миль");
   const rank = el("span", { class: "rank-badge", hidden: true, title: "Место в недельном рейтинге" }, "");
   container.replaceChildren(
-    el("span", { class: "learning-user" }, user.display_name),
+    el("span", { class: "learning-user forum-user-name" }, user.display_name || user.email || "Пользователь"),
     rank,
     xp,
     el(
       "button",
       {
-        class: "text-link",
+        class: "profile-button forum-logout",
         type: "button",
         on: {
           click: async () => {
@@ -139,7 +144,7 @@ export function renderAuthNav(container) {
           },
         },
       },
-      "Выйти",
+      el("span", {}, "Выйти"),
     ),
   );
   apiLearning("/users/me/gamification")

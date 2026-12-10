@@ -3,15 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Урок — КИТ</title>
+  <title>Урок — кИТ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../styles-enhancements.css">
   <link rel="stylesheet" href="css/learning.css">
+  <link rel="stylesheet" href="shared-nav.css">
 </head>
 <body class="lesson-page">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="assets/kit-whale.png" alt=""><span class="brand-name">кИТ</span><span class="brand-divider"></span><span class="brand-caption">сообщество<br>ВГУВТ</span></a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-controls="siteNav" aria-expanded="false">☰</button>
+    <nav class="top-nav" id="siteNav" aria-label="Основная навигация"><a href="../index.html#feed">Обсуждения</a><a class="nav-active" href="index.html">Обучение</a><a href="leaderboard.html">Рейтинг</a></nav>
+    <div class="top-actions" id="authNav"></div>
+  </header>
   <main id="lessonApp" class="lesson-app">
     <div class="lesson-loading">Загружаем урок…</div>
   </main>

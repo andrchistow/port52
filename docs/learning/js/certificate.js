@@ -24,7 +24,7 @@ function download(certificate) {
   ctx.strokeRect(52, 52, width - 104, height - 104);
   ctx.fillStyle = "#0b5f66";
   ctx.font = "500 20px 'DM Mono', monospace";
-  ctx.fillText("КИТ / УЧЕБНАЯ ГАВАНЬ", 84, 110);
+  ctx.fillText("кИТ / УЧЕБНАЯ ГАВАНЬ", 84, 110);
   ctx.fillStyle = "#0c2a35";
   ctx.font = "700 54px Manrope, sans-serif";
   ctx.fillText(certificate.preview ? "ПРЕДПРОСМОТР" : "СУДОВОЙ ДИПЛОМ", 84, 210);
@@ -54,7 +54,7 @@ function download(certificate) {
   ctx.font = "700 28px 'DM Mono', monospace";
   ctx.font = "700 22px 'DM Mono', monospace";
   ctx.textAlign = "center";
-  ctx.fillText("КИТ", 1000, 672);
+  ctx.fillText("кИТ", 1000, 672);
   ctx.textAlign = "left";
   canvas.toBlob((blob) => {
     if (!blob) return;
@@ -92,14 +92,14 @@ async function load() {
       el(
         "section",
         { class: `certificate ${certificate.preview ? "is-preview" : ""}` },
-        el("div", { class: "certificate-top" }, el("span", { class: "mono" }, "КИТ / УЧЕБНАЯ ГАВАНЬ"), el("span", { class: "mono" }, certificate.preview ? "ПРЕДПРОСМОТР" : "ЗАВЕРШЕНО")),
+        el("div", { class: "certificate-top" }, el("span", { class: "mono" }, "кИТ / УЧЕБНАЯ ГАВАНЬ"), el("span", { class: "mono" }, certificate.preview ? "ПРЕДПРОСМОТР" : "ЗАВЕРШЕНО")),
         el("div", { class: "certificate-eyebrow" }, "СУДОВОЙ ДИПЛОМ"),
         el("h1", {}, certificate.name),
         el("p", { class: "certificate-sub" }, "успешно прошёл рейс"),
         el("h2", {}, certificate.course),
         el("div", { class: "certificate-meta" }, el("span", {}, `${certificate.completed} из ${certificate.total} шагов`), el("span", {}, `${percent}%`), el("span", {}, `${certificate.skills} ${certificate.skills % 10 === 1 && certificate.skills % 100 !== 11 ? "навык" : certificate.skills % 10 >= 2 && certificate.skills % 10 <= 4 && (certificate.skills % 100 < 10 || certificate.skills % 100 >= 20) ? "навыка" : "навыков"}`)),
         el("div", { class: "certificate-line" }),
-        el("div", { class: "certificate-bottom" }, el("span", {}, certificate.date), el("span", { class: "certificate-buoy" }, "КИТ")),
+        el("div", { class: "certificate-bottom" }, el("span", {}, certificate.date), el("span", { class: "certificate-buoy" }, "кИТ")),
         certificate.preview
           ? el("a", { class: "button button-primary certificate-cta", href: `course.html?slug=${encodeURIComponent(slug)}` }, "Продолжить курс")
           : null,

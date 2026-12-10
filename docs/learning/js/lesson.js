@@ -1,8 +1,9 @@
 import { apiLearning, getToken } from "./api.js";
-import { el, mount, progressBar, showStatus } from "./ui.js";
+import { el, mount, progressBar, renderAuthNav, showStatus } from "./ui.js";
 import { runPython } from "./runner.js";
 
 const root = document.querySelector("#lessonApp");
+renderAuthNav(document.querySelector("#authNav"));
 const returnTo = encodeURIComponent(`lesson.html?key=${new URLSearchParams(location.search).get("key") || ""}`);
 
 if (!getToken()) {
@@ -439,6 +440,34 @@ function setActions(primaryLabel, onPrimary, { hint = false, disabled = false } 
   return actions;
 }
 
+function askAboutLessonLink() {
+  return el(
+    "a",
+    {
+      class: "button button-outline lesson-ask",
+      href: "../index.html#feed",
+      on: {
+        click: (event) => {
+          event.preventDefault();
+          const prompt = currentExercise?.prompt?.text || "";
+          const code = document.querySelector(".lesson-editor .code-editor")?.value
+            || currentExercise?.payload?.starter_code
+            || (lesson.exercises || []).find((exercise) => exercise.type === "code")?.payload?.starter_code
+            || "";
+          const params = new URLSearchParams({
+            ask: "1",
+            title: `Задача: ${lesson.title}`.slice(0, 100),
+            body: `Помогите разобраться с задачей «${lesson.title}».${prompt ? `\n\nУсловие: ${prompt}` : ""}`,
+            code,
+          });
+          window.location.href = `../index.html?${params.toString()}#feed`;
+        },
+      },
+    },
+    "Спросить по задаче",
+  );
+}
+
 let hintBox;
 
 function renderStep() {
@@ -458,6 +487,7 @@ function renderStep() {
       index += 1;
       renderStep();
     });
+    actions.prepend(askAboutLessonLink());
     root.append(stage, actions);
   } else {
     stage.append(renderExercise(step.exercise));
@@ -479,7 +509,7 @@ function renderStep() {
         hintBox.textContent = "Подсказок больше нет.";
       }
     });
-    const actions = el("div", { class: "lesson-actions" }, hint, primary);
+    const actions = el("div", { class: "lesson-actions" }, askAboutLessonLink(), hint, primary);
     const check = async () => {
       const answer = currentGetAnswer?.();
       if (!answer) return;
@@ -546,7 +576,7 @@ function celebrate() {
 
 
 function shareText() {
-  return `Я прошёл урок «${lesson.title}» в КИТ${lesson.course?.title ? ` · ${lesson.course.title}` : ""}.`;
+  return `Я прошёл урок «${lesson.title}» в кИТ${lesson.course?.title ? ` · ${lesson.course.title}` : ""}.`;
 }
 
 function downloadShareCard() {
@@ -570,7 +600,7 @@ function downloadShareCard() {
   ctx.fill();
   ctx.fillStyle = "#a9d4cd";
   ctx.font = "500 22px 'DM Mono', monospace";
-  ctx.fillText("КИТ / УЧЕБНАЯ ГАВАНЬ", 70, 90);
+  ctx.fillText("кИТ / УЧЕБНАЯ ГАВАНЬ", 70, 90);
   ctx.fillStyle = "#ffffff";
   ctx.font = "700 62px Manrope, sans-serif";
   const title = lesson.title.length > 34 ? `${lesson.title.slice(0, 31)}…` : lesson.title;
@@ -587,7 +617,7 @@ function downloadShareCard() {
   ctx.fillText(new Date().toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" }), 70, 510);
   ctx.fillStyle = "#ffffff";
   ctx.font = "700 34px Manrope, sans-serif";
-  ctx.fillText("КИТ", 930, 560);
+  ctx.fillText("кИТ", 930, 560);
   canvas.toBlob((blob) => {
     if (!blob) return;
     const link = document.createElement("a");
@@ -632,7 +662,7 @@ function sharePanel() {
         click: async () => {
           if (navigator.share) {
             try {
-              await navigator.share({ title: "КИТ", text: shareText(), url: location.href });
+              await navigator.share({ title: "кИТ", text: shareText(), url: location.href });
             } catch {
               // пользователь отменил
             }

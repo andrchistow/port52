@@ -1,5 +1,7 @@
 import { apiAuth, setSession } from "./api.js";
-import { showStatus } from "./ui.js";
+import { renderAuthNav, showStatus } from "./ui.js";
+
+renderAuthNav(document.querySelector("#authNav"));
 
 const form = document.querySelector("#authForm");
 const statusNode = document.querySelector("#authStatus");

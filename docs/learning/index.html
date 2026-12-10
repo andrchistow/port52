@@ -4,24 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f4ef">
-  <title>КИТ — учебная гавань</title>
+  <title>кИТ — учебная гавань</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../styles-enhancements.css">
   <link rel="stylesheet" href="css/learning.css">
+  <link rel="stylesheet" href="shared-nav.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="../index.html"><span class="brand-mark"><i></i><i></i><i></i></span><span class="brand-name">КИТ</span><span class="brand-divider"></span><span class="brand-caption">учебная<br>гавань</span></a>
-    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Меню" aria-expanded="false">☰</button><nav class="top-nav"><a href="../index.html">Обсуждения</a><a class="nav-active" href="index.html">КИТ</a><a href="catalog.html">Гавани</a><a href="stats.html">Журнал</a><a href="leaderboard.html">Рейтинг</a><a href="competitions.html?v=20261210">Соревнования</a></nav>
+    <a class="brand" href="../index.html"><img class="brand-logo" src="assets/kit-whale.png" alt=""><span class="brand-name">кИТ</span><span class="brand-divider"></span><span class="brand-caption">сообщество<br>ВГУВТ</span></a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-controls="siteNav" aria-expanded="false">☰</button>
+    <nav class="top-nav" id="siteNav" aria-label="Основная навигация"><a href="../index.html#feed">Обсуждения</a><a class="nav-active" href="index.html">Обучение</a><a href="leaderboard.html">Рейтинг</a></nav>
     <div class="top-actions" id="authNav"></div>
   </header>
   <main class="learning-wrap">
     <section class="learning-hero">
       <div>
-        <div class="eyebrow">КИТ · УЧЕБНАЯ ГАВАНЬ</div>
+        <div class="eyebrow">кИТ · УЧЕБНАЯ ГАВАНЬ</div>
         <h1>Держи курс.<br><em>Пиши настоящий код.</em></h1>
         <p class="learning-lead">Короткие уроки, интерактивные упражнения, объяснение ошибок и повторение слабых тем. Начни с Python — дальше будет больше.</p>
         <div class="hero-actions">
@@ -80,7 +82,7 @@
       </div>
     </section>
   </main>
-  <footer class="footer learning-footer"><span>КИТ · учебная гавань</span><a href="../index.html">На форум ↑</a></footer>
+  <footer class="footer learning-footer"><span>кИТ · учебная гавань</span><a href="../index.html">На форум ↑</a></footer>
   <script type="module" src="js/home.js"></script>
 </body>
 </html>
