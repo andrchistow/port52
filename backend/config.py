@@ -14,6 +14,7 @@ _allowed = os.getenv(
     "http://localhost:8000,http://127.0.0.1:8000,http://localhost:8001,http://localhost:8010,http://127.0.0.1:8010,https://andrchistow.github.io,https://port52.freesrv.com",
 )
 ALLOWED_ORIGINS = [origin.strip() for origin in _allowed.split(",") if origin.strip()]
+ALLOWED_ORIGIN_REGEX = os.getenv("P52_ALLOWED_ORIGIN_REGEX", r"https://([a-z0-9-]+\.)?github\.io")
 
 LOG_LEVEL = os.getenv("P52_LOG_LEVEL", "info")
 

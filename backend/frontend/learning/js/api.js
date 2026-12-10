@@ -48,13 +48,21 @@ export async function request(base, path, { method = "GET", body, signal, retrie
   let lastError;
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
-      const response = await fetch(`${base}${path}`, {
-        method,
-        headers,
-        credentials: "omit",
-        body: body === undefined ? undefined : JSON.stringify(body),
-        signal,
-      });
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+      let response;
+      try {
+        response = await fetch(`${base}${path}`, {
+          method,
+          headers,
+          credentials: "omit",
+          cache: "no-store",
+          body: body === undefined ? undefined : JSON.stringify(body),
+          signal: signal || controller.signal,
+        });
+      } finally {
+        clearTimeout(timer);
+      }
 
       if (response.status === 204) return null;
       const data = await response.json().catch(() => null);
@@ -70,6 +78,9 @@ export async function request(base, path, { method = "GET", body, signal, retrie
       return data;
     } catch (error) {
       lastError = error;
+      if (error?.name === "AbortError") {
+        throw new ApiError(0, { code: "API_TIMEOUT", message: "Сервер не ответил за 15 секунд." });
+      }
       if (error instanceof ApiError) throw error;
       if (attempt < retries) {
         await new Promise(resolve => setTimeout(resolve, 500 * Math.pow(2, attempt)));
@@ -89,6 +100,7 @@ export async function apiUpload(path, formData) {
       method: "POST",
       headers,
       credentials: "omit",
+      cache: "no-store",
       body: formData,
     });
   } catch {

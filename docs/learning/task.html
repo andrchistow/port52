@@ -14,13 +14,23 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html"><span class="brand-mark"><i></i><i></i><i></i></span><span class="brand-name">КИТ</span><span class="brand-divider"></span><span class="brand-caption">учебная<br>гавань</span></a>
-    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Меню" aria-expanded="false">☰</button><nav class="top-nav"><a href="../index.html">Обсуждения</a><a href="index.html">КИТ</a><a href="catalog.html">Гавани</a><a href="stats.html">Журнал</a><a href="leaderboard.html">Рейтинг</a><a class="nav-active" href="competitions.html">Соревнования</a></nav>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Меню" aria-expanded="false">☰</button><nav class="top-nav"><a href="../index.html">Обсуждения</a><a href="index.html">КИТ</a><a href="catalog.html">Гавани</a><a href="stats.html">Журнал</a><a href="leaderboard.html">Рейтинг</a><a class="nav-active" href="competitions.html?v=20261210">Соревнования</a></nav>
     <div class="top-actions" id="authNav"></div>
   </header>
   <main class="learning-wrap" id="taskRoot">
     <div class="learning-status">Загружаем задание…</div>
   </main>
-  <footer class="footer learning-footer"><span>КИТ · соревнования</span><a href="competitions.html">Все соревнования ↑</a></footer>
-  <script type="module" src="js/task.js"></script>
+  <footer class="footer learning-footer"><span>КИТ · соревнования</span><a href="competitions.html?v=20261210">Все соревнования ↑</a></footer>
+    <script>
+    setTimeout(() => {
+      const status = document.querySelector(".learning-status");
+      if (!status || status.hidden) return;
+      if (document.querySelector(".competition-card, .competition-task, .competition-task-page, .competition-result")) return;
+      status.hidden = false;
+      status.className = "learning-status learning-status-error";
+      status.textContent = "Не удалось загрузить данные. Проверь API и обнови страницу.";
+    }, 12000);
+  </script>
+  <script type="module" src="js/task.js?v=20261210"></script>
 </body>
 </html>
