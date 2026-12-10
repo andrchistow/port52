@@ -69,6 +69,20 @@
   }
 }
 
+.top-nav .nav-active {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.top-nav .nav-context {
+  color: var(--green);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
 /* Avoid the four-line wrap of the home-page title on common phone widths. */
 @media (max-width: 480px) {
   .hero h1 {

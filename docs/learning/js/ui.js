@@ -180,3 +180,34 @@ if (menuToggle && topNav) {
     if (!topNav.contains(event.target) && !menuToggle.contains(event.target)) setOpen(false);
   });
 }
+
+const pageName = new URL(window.location.href).pathname.split("/").pop() || "index.html";
+const learningSectionPath = new URL("index.html", window.location.href).pathname;
+const activePageByName = {
+  "index.html": "index.html",
+  "catalog.html": "catalog.html",
+  "course.html": "catalog.html",
+  "lesson.html": "catalog.html",
+  "competitions.html": "competitions.html",
+  "competition.html": "competitions.html",
+  "task.html": "competitions.html",
+  "stats.html": "stats.html",
+  "certificate.html": "stats.html",
+  "leaderboard.html": "leaderboard.html",
+};
+const activePagePath = activePageByName[pageName]
+  ? new URL(activePageByName[pageName], window.location.href).pathname
+  : null;
+
+for (const link of topNav?.querySelectorAll("a") || []) {
+  const linkPath = new URL(link.href, window.location.href).pathname;
+  const isActive = activePagePath !== null && linkPath === activePagePath;
+  const isLearningContext = linkPath === learningSectionPath && pageName !== "index.html";
+  link.classList.toggle("nav-active", isActive);
+  link.classList.toggle("nav-context", isLearningContext && !isActive);
+  if (isActive) {
+    link.setAttribute("aria-current", linkPath === window.location.pathname ? "page" : "location");
+  } else {
+    link.removeAttribute("aria-current");
+  }
+}
